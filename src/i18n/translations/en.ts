@@ -255,8 +255,6 @@ export const englishTranslation: Translation = {
     title: 'Shall we talk?',
     subtitle: "If you have a project or a role where I'd fit, write to me.",
     email: 'Email',
-    copyEmail: 'Copy email',
-    emailCopied: 'Email copied',
     downloadCurriculum: 'Download CV',
   },
   theme: {

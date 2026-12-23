@@ -1,9 +1,7 @@
 import { CodeField } from '@/components/effects/CodeField/CodeField';
 import { CodeWord } from '@/components/effects/CodeWord/CodeWord';
 import { ContactRow } from '@/components/sections/ContactRow/ContactRow';
-import { CopyEmailButton } from '@/components/sections/CopyEmailButton/CopyEmailButton';
 import { LocalTime } from '@/components/sections/LocalTime/LocalTime';
-import { ButtonVariants } from '@/components/ui/Button/Button.types';
 import { ButtonLink } from '@/components/ui/ButtonLink/ButtonLink';
 import { Text } from '@/components/ui/Text/Text';
 import { TextTypes } from '@/components/ui/Text/Text.types';
@@ -43,15 +41,11 @@ export function ContactSection() {
       <div className={styles.layout}>
         <div data-calm className={styles.invitation}>
           <Text kind={TextTypes.Lead} label={subtitle} />
-          <div className={styles.actions}>
-            <CopyEmailButton />
-            <ButtonLink
-              label={downloadCurriculum}
-              href={CURRICULUM_URL}
-              variant={ButtonVariants.Secondary}
-              downloadFileName={CURRICULUM_FILE_NAME}
-            />
-          </div>
+          <ButtonLink
+            label={downloadCurriculum}
+            href={CURRICULUM_URL}
+            downloadFileName={CURRICULUM_FILE_NAME}
+          />
         </div>
         <ul className={styles.rows}>
           <li>

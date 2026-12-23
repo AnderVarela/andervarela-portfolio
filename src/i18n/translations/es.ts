@@ -253,8 +253,6 @@ export const spanishTranslation = {
     title: '¿Hablamos?',
     subtitle: 'Si tienes un proyecto o un puesto en el que encaje, escríbeme.',
     email: 'Email',
-    copyEmail: 'Copiar email',
-    emailCopied: 'Email copiado',
     downloadCurriculum: 'Descargar CV',
   },
   theme: {
