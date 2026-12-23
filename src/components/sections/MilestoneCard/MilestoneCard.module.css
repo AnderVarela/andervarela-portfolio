@@ -1,0 +1,28 @@
+.card {
+  composes: surface from '../../../styles/surface.module.css';
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: color-mix(in oklab, var(--color-text) 34%, var(--color-line));
+    transform: translateY(-4px);
+  }
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(18px, 1.9vw, 28px);
+}
+
+.technologies {
+  margin-top: auto;
+  padding-top: 6px;
+}

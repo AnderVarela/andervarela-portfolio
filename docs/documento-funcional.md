@@ -7,6 +7,18 @@
 | **Versión** | 1.1 — 22 de octubre de 2026 |
 | **Estado** | Implementado. La versión 1.1 cambia lo que se indica abajo |
 
+## Cambios del rediseño de diciembre de 2026
+
+Nuevo diseño visual, con el código como motivo gráfico y el verde `#c8f135` como único acento. Donde este apartado contradiga al resto del documento, prevalece este apartado.
+
+- **Fotografía en lugar de avatar.** Desaparece el avatar 3D. En Inicio y en Sobre mí hay un retrato real cubierto de caracteres de código que se apartan al acercar el cursor; sin cursor, la zona despejada se mueve sola. Con "reducir movimiento" los efectos quedan quietos.
+- **7 secciones en este orden:** Inicio, Logros (`#logros`), Proyectos, Experiencia, Formación (`#estudios`), Sobre mí y Contacto. Los enlaces antiguos `#formacion` y `#skills` llevan a Formación y a Sobre mí.
+- **Sin sección de Skills.** Las tecnologías se leen en cada proyecto y en cada hito de experiencia, y "Cómo trabajo" pasa a Sobre mí.
+- **Descarga del CV solo en Contacto**, junto al email, LinkedIn y GitHub.
+- **Proyectos agrupados** en Trabajo de fin de máster, Hackatones y Panadería Rubicón, con un índice que acompaña al scroll en escritorio.
+- **Ficha de proyecto a pantalla completa**, que crece desde la imagen de la tarjeta, con URL propia (`#proyectos/<id>`) y paso al proyecto siguiente.
+- **Dos ambientes por tema.** Inicio y Contacto son plateados en ambos temas; el resto de la página es oscuro o claro.
+
 ## Cambios de la versión 1.1
 
 Revisión para que la web se lea como el portfolio de un perfil profesional con criterio. Donde este apartado contradiga al resto del documento, prevalece este apartado.

@@ -1,93 +1,70 @@
-.backdrop {
+.panel {
   position: fixed;
   inset: 0;
   z-index: var(--layer-overlay);
-  background: transparent;
-  transition: background-color 0.4s var(--ease-out);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(
+        70% 760px at 78% 0,
+        color-mix(in oklab, var(--color-light) var(--light-strength), transparent),
+        transparent
+      )
+      no-repeat,
+    var(--color-bg);
 }
 
-.backdropVisible {
-  background: var(--color-backdrop);
-}
-
-.panel {
-  --panel-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  position: fixed;
-  z-index: calc(var(--layer-overlay) + 1);
-  overflow: hidden;
-  border: var(--border-rule);
-  background: var(--color-bg);
-  box-shadow: var(--shadow-overlay);
-  transition:
-    top 0.5s var(--panel-easing),
-    left 0.5s var(--panel-easing),
-    width 0.5s var(--panel-easing),
-    height 0.5s var(--panel-easing);
-}
-
-/* Geometría de partida cuando no hay tarjeta de origen (por ejemplo, al llegar por URL). */
-.collapsed {
-  top: 14vh;
-  left: 14vw;
-  width: 72vw;
-  height: 72vh;
-}
-
-.expanded {
+.toolbar {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100dvh;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--page-padding-x);
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-bg) 84%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.closeButton {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.closeButton > svg {
+  color: var(--color-accent-ink);
+  transition: transform 0.25s;
+}
+
+.closeButton:hover > svg {
+  transform: translateX(-5px);
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.12s;
+  padding: clamp(48px, 6vw, 104px) var(--page-padding-x) 0;
 }
 
-.expanded .content {
-  opacity: 1;
-  transition: opacity 0.3s 0.28s;
+.mainFigure {
+  margin: clamp(40px, 5vw, 80px) 0 clamp(56px, 7vw, 112px);
 }
 
-.body {
+.gallery {
   display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 48px;
-  padding: 32px 20px 40px;
-  overflow: auto;
+  gap: clamp(28px, 2.6vw, 44px) clamp(16px, 1.8vw, 30px);
+  margin: clamp(40px, 5vw, 80px) 0 clamp(64px, 8vw, 130px);
 }
 
-@media (width >= 768px) {
-  .expanded {
-    top: 5vh;
-    left: max(5vw, calc((100vw - 1320px) / 2));
-    width: min(90vw, 1320px);
-    height: 90vh;
-  }
-
-  .body {
-    padding-inline: 28px;
-  }
-}
-
-@media (width >= 1024px) {
-  .body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    padding-inline: 32px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop,
-  .panel,
-  .content,
-  .expanded .content {
-    transition: none;
+@media (width > 760px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

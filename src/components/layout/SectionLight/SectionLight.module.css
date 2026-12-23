@@ -1,0 +1,16 @@
+.light {
+  position: absolute;
+  top: var(--light-top);
+  left: 50%;
+  z-index: -1;
+  width: min(118vw, 1900px);
+  height: var(--light-height);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-light) var(--light-strength), transparent),
+    color-mix(in oklab, var(--color-light) calc(var(--light-strength) * 0.42), transparent) 48%,
+    transparent
+  );
+  pointer-events: none;
+  translate: calc(-50% + var(--light-shift)) 0;
+}

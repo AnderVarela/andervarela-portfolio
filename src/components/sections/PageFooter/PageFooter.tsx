@@ -1,7 +1,8 @@
-import { VisuallyHidden } from '@/components/ui/VisuallyHidden/VisuallyHidden';
-import { SITE_SOURCE_CODE_URL } from '@/content/contact';
 import { PROFILE_NAME } from '@/content/profile';
+import { SectionIds } from '@/content/sections';
 import { useTranslation } from '@/i18n/useTranslation';
+import { buildSectionHash } from '@/scroll/locationHash.helper';
+import { createSectionLinkHandler } from '@/scroll/sectionNavigation';
 
 import styles from './PageFooter.module.css';
 
@@ -11,18 +12,16 @@ export function PageFooter() {
   const translation = useTranslation();
 
   return (
-    <footer className={styles.footer}>
-      <span>
+    <footer data-tone="silver" className={styles.footer}>
+      <span className={styles.copyright}>
         © {CURRENT_YEAR} {PROFILE_NAME}
       </span>
       <a
-        href={SITE_SOURCE_CODE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.sourceLink}
+        href={buildSectionHash(SectionIds.Home)}
+        className={styles.backToTop}
+        onClick={createSectionLinkHandler(SectionIds.Home)}
       >
-        {translation.contact.sourceCode} <span aria-hidden="true">↗</span>
-        <VisuallyHidden label={`(${translation.accessibility.opensInNewTab})`} />
+        {translation.actions.backToTop}
       </a>
     </footer>
   );

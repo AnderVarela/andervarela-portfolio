@@ -1,0 +1,85 @@
+.gate {
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.validCommit {
+  animation: valid-commit 5s linear infinite;
+  fill: var(--color-accent);
+  opacity: 0;
+  transform: translateX(301px);
+}
+
+@keyframes valid-commit {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  38% {
+    opacity: 1;
+    transform: translateX(290px);
+  }
+
+  43%,
+  100% {
+    opacity: 0;
+    transform: translateX(301px);
+  }
+}
+
+.rejectedCommit {
+  animation: rejected-commit 5s linear infinite;
+  transform: translateX(208px);
+}
+
+/* Choca con el último control, rebota y cae. */
+@keyframes rejected-commit {
+  0%,
+  44% {
+    opacity: 0;
+    transform: none;
+  }
+
+  48% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateX(211px);
+  }
+
+  76% {
+    opacity: 1;
+    transform: translateX(200px);
+  }
+
+  84% {
+    opacity: 1;
+    transform: translate(200px, 0);
+  }
+
+  94%,
+  100% {
+    opacity: 0;
+    transform: translate(196px, 70px);
+  }
+}
+
+.rejectedCircle {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.rejectedCross {
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 2;
+}

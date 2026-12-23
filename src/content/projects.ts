@@ -1,20 +1,24 @@
-import hackspainEpisodeDashboardScreenshotUrl from '@/assets/projects/hackspain/episode-dashboard.png';
-import hackspainSimulationCellScreenshotUrl from '@/assets/projects/hackspain/simulation-cell.gif';
-import hackspainControlPanelScreenshotUrl from '@/assets/projects/hackspain/simulation-control-panel.png';
-import hackudcChatAnswerScreenshotUrl from '@/assets/projects/hackudc/chat-answer.jpg';
-import hackudcNewChatScreenshotUrl from '@/assets/projects/hackudc/new-chat.jpg';
-import invoicesBatchFinishedScreenshotUrl from '@/assets/projects/rubicon-invoices/batch-finished.jpg';
-import invoicesBatchQueueScreenshotUrl from '@/assets/projects/rubicon-invoices/batch-queue.jpg';
-import invoicesCompleteDataScreenshotUrl from '@/assets/projects/rubicon-invoices/complete-invoice-data.jpg';
-import requifyActiveRuleScreenshotUrl from '@/assets/projects/requify/active-rule.jpg';
-import requifyControlPanelScreenshotUrl from '@/assets/projects/requify/control-panel.jpg';
-import requifyNewRuleScreenshotUrl from '@/assets/projects/requify/new-rule.jpg';
-import catalogueCategoriesScreenshotUrl from '@/assets/projects/rubicon-catalogue/categories.jpg';
-import catalogueNoticeBannerScreenshotUrl from '@/assets/projects/rubicon-catalogue/notice-banner.jpg';
-import catalogueProductsScreenshotUrl from '@/assets/projects/rubicon-catalogue/products.jpg';
-import rubiconWebHomeScreenshotUrl from '@/assets/projects/rubicon-web/home.jpg';
-import rubiconWebProductDetailScreenshotUrl from '@/assets/projects/rubicon-web/product-detail.jpg';
-import rubiconWebReviewsScreenshotUrl from '@/assets/projects/rubicon-web/reviews.jpg';
+import hackspainEpisodeDashboardUrl from '@/assets/projects/hackspain/episode-dashboard.jpg';
+import hackspainSimulationCellPosterUrl from '@/assets/projects/hackspain/simulation-cell-poster.webp';
+import hackspainSimulationCellVideoUrl from '@/assets/projects/hackspain/simulation-cell.mp4';
+import hackspainControlPanelUrl from '@/assets/projects/hackspain/simulation-control-panel.jpg';
+import hackspainSimulatorDeskUrl from '@/assets/projects/hackspain/simulator-desk.webp';
+import hackspainTeamUrl from '@/assets/projects/hackspain/team.webp';
+import hackudcChatAnswerUrl from '@/assets/projects/hackudc/chat-answer.jpg';
+import hackudcNewChatUrl from '@/assets/projects/hackudc/new-chat.jpg';
+import hackudcTeamUrl from '@/assets/projects/hackudc/team.webp';
+import requifyActiveRuleUrl from '@/assets/projects/requify/active-rule.jpg';
+import requifyControlPanelUrl from '@/assets/projects/requify/control-panel.jpg';
+import requifyNewRuleUrl from '@/assets/projects/requify/new-rule.jpg';
+import catalogueCategoriesUrl from '@/assets/projects/rubicon-catalogue/categories.jpg';
+import catalogueNoticeBannerUrl from '@/assets/projects/rubicon-catalogue/notice-banner.jpg';
+import catalogueProductsUrl from '@/assets/projects/rubicon-catalogue/products.jpg';
+import invoicesBatchFinishedUrl from '@/assets/projects/rubicon-invoices/batch-finished.jpg';
+import invoicesBatchQueueUrl from '@/assets/projects/rubicon-invoices/batch-queue.jpg';
+import invoicesCompleteDataUrl from '@/assets/projects/rubicon-invoices/complete-invoice-data.jpg';
+import rubiconWebHomeUrl from '@/assets/projects/rubicon-web/home.jpg';
+import rubiconWebProductDetailUrl from '@/assets/projects/rubicon-web/product-detail.jpg';
+import rubiconWebReviewsUrl from '@/assets/projects/rubicon-web/reviews.jpg';
 import type { Translation } from '@/i18n/translations/es';
 
 export const ProjectLinkKinds = {
@@ -27,55 +31,35 @@ export type ProjectLinkKind = (typeof ProjectLinkKinds)[keyof typeof ProjectLink
 
 export interface ProjectLink {
   kind: ProjectLinkKind;
-  /* Sin URL el enlace se anuncia como pendiente. */
-  url?: string;
+  url: string;
 }
 
-export interface ProjectScreenshot {
+interface ProjectMediaSource {
+  /* La imagen; en un vídeo, el fotograma que se ve antes de reproducirlo. */
   imageUrl: string;
+  videoUrl?: string;
+}
+
+export interface ProjectMedia extends ProjectMediaSource {
   description: string;
-}
-
-export interface ProjectGroup {
-  id: string;
-  name: string;
-}
-
-export interface Project {
-  id: string;
-  name: string;
-  /* Nombre corto para cuando el grupo ya da el contexto. */
-  shortName: string;
-  glyph: string;
-  type: string;
-  summary: string;
-  problem: string;
-  contribution: string;
-  outcome: string;
-  technologies: readonly string[];
-  links: readonly ProjectLink[];
-  /* La primera captura es la principal y hace de portada de la tarjeta. */
-  screenshots: readonly ProjectScreenshot[];
-  awardBadge?: string;
-  isPrivate?: boolean;
-  group?: ProjectGroup;
 }
 
 /* Clave de los textos de cada proyecto en los ficheros de traducción. */
 export const ProjectTextKeys = {
   Requify: 'requify',
+  Hackspain: 'hackspain',
+  Hackudc: 'hackudc',
   RubiconWeb: 'rubiconWeb',
   RubiconInvoices: 'rubiconInvoices',
   RubiconCatalogue: 'rubiconCatalogue',
-  Hackspain: 'hackspain',
-  Hackudc: 'hackudc',
 } as const;
 
 export type ProjectTextKey = (typeof ProjectTextKeys)[keyof typeof ProjectTextKeys];
 
-/* Lo que cada idioma escribe de un proyecto. Las descripciones siguen el orden de las capturas. */
+/* Lo que cada idioma escribe de un proyecto. Las descripciones siguen el orden de `media`. */
 export interface ProjectText {
   name: string;
+  /* Nombre corto para cuando el grupo ya da el contexto. */
   shortName: string;
   type: string;
   summary: string;
@@ -83,50 +67,108 @@ export interface ProjectText {
   contribution: string;
   outcome: string;
   awardBadge?: string;
-  screenshotDescriptions: readonly string[];
+  mediaDescriptions: readonly string[];
 }
 
-interface ProjectGroupDefinition {
-  id: string;
-  textKey: keyof Translation['projects']['groups'];
-}
+type ProjectGroupKey = keyof Translation['projects']['groups'];
 
-/* Lo que no cambia con el idioma: identidad, stack, enlaces e imágenes. */
-interface ProjectDefinition {
+/* Lo que no cambia con el idioma: identidad, grupo, stack, enlaces e imágenes. */
+interface ProjectBase {
   id: string;
-  textKey: ProjectTextKey;
-  glyph: string;
+  groupKey: ProjectGroupKey;
   technologies: readonly string[];
   links: readonly ProjectLink[];
-  screenshotUrls: readonly string[];
   isPrivate?: boolean;
-  group?: ProjectGroupDefinition;
+  /* En los proyectos en equipo se cuenta qué hicimos, no qué hice. */
+  isTeamwork?: boolean;
 }
 
-const RUBICON_BAKERY_GROUP: ProjectGroupDefinition = {
-  id: 'panaderia-rubicon',
-  textKey: 'rubiconBakery',
-};
+interface ProjectDefinition extends ProjectBase {
+  textKey: ProjectTextKey;
+  media: readonly ProjectMediaSource[];
+}
 
-/* Primero el trabajo para clientes; después el TFM y los hackatones. */
+export interface Project extends ProjectBase, Omit<ProjectText, 'mediaDescriptions'> {
+  mainMedia: ProjectMedia;
+  gallery: readonly ProjectMedia[];
+  /* Lo que se ve en la tarjeta: el vídeo si lo hay; si no, la captura principal. */
+  coverMedia: ProjectMedia;
+}
+
+export interface ProjectGroup {
+  id: string;
+  name: string;
+  context: string;
+  projects: readonly Project[];
+}
+
 const PROJECT_DEFINITIONS: readonly ProjectDefinition[] = [
+  {
+    id: 'requify',
+    textKey: ProjectTextKeys.Requify,
+    groupKey: 'thesis',
+    technologies: ['Manifest V3', 'React', 'TypeScript', 'Zustand', 'Vite', 'Vitest', 'Playwright'],
+    links: [{ kind: ProjectLinkKinds.Code, url: 'https://github.com/AnderVarela/RequiFy' }],
+    media: [
+      { imageUrl: requifyControlPanelUrl },
+      { imageUrl: requifyActiveRuleUrl },
+      { imageUrl: requifyNewRuleUrl },
+    ],
+  },
+  {
+    id: 'hackspain-26',
+    textKey: ProjectTextKeys.Hackspain,
+    groupKey: 'hackathons',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'TanStack Query',
+      'Python',
+      'MuJoCo',
+    ],
+    links: [{ kind: ProjectLinkKinds.Code, url: 'https://github.com/STACKSPECT/Platform' }],
+    media: [
+      { imageUrl: hackspainEpisodeDashboardUrl },
+      { imageUrl: hackspainSimulationCellPosterUrl, videoUrl: hackspainSimulationCellVideoUrl },
+      { imageUrl: hackspainControlPanelUrl },
+      { imageUrl: hackspainTeamUrl },
+      { imageUrl: hackspainSimulatorDeskUrl },
+    ],
+    isTeamwork: true,
+  },
+  {
+    id: 'hackudc-25',
+    textKey: ProjectTextKeys.Hackudc,
+    groupKey: 'hackathons',
+    technologies: ['React', 'Redux Toolkit', 'JavaScript', 'Python', 'Flask', 'Denodo', 'Gemini'],
+    links: [
+      { kind: ProjectLinkKinds.Code, url: 'https://github.com/AnderVarela/HackUDC25-Denodo' },
+    ],
+    media: [
+      { imageUrl: hackudcChatAnswerUrl },
+      { imageUrl: hackudcNewChatUrl },
+      { imageUrl: hackudcTeamUrl },
+    ],
+    isTeamwork: true,
+  },
   {
     id: 'rubicon-web',
     textKey: ProjectTextKeys.RubiconWeb,
-    glyph: 'R/W',
+    groupKey: 'rubiconBakery',
     technologies: ['React', 'TypeScript', 'Vite', 'Zustand', 'CSS Modules', 'Vitest'],
     links: [{ kind: ProjectLinkKinds.Web, url: 'https://panaderiarubicon.es' }],
-    screenshotUrls: [
-      rubiconWebHomeScreenshotUrl,
-      rubiconWebProductDetailScreenshotUrl,
-      rubiconWebReviewsScreenshotUrl,
+    media: [
+      { imageUrl: rubiconWebHomeUrl },
+      { imageUrl: rubiconWebProductDetailUrl },
+      { imageUrl: rubiconWebReviewsUrl },
     ],
-    group: RUBICON_BAKERY_GROUP,
   },
   {
     id: 'rubicon-facturas',
     textKey: ProjectTextKeys.RubiconInvoices,
-    glyph: 'R/F',
+    groupKey: 'rubiconBakery',
     technologies: [
       'React',
       'TypeScript',
@@ -138,70 +180,32 @@ const PROJECT_DEFINITIONS: readonly ProjectDefinition[] = [
       'Playwright',
     ],
     links: [],
-    screenshotUrls: [
-      invoicesCompleteDataScreenshotUrl,
-      invoicesBatchQueueScreenshotUrl,
-      invoicesBatchFinishedScreenshotUrl,
+    media: [
+      { imageUrl: invoicesCompleteDataUrl },
+      { imageUrl: invoicesBatchQueueUrl },
+      { imageUrl: invoicesBatchFinishedUrl },
     ],
     isPrivate: true,
-    group: RUBICON_BAKERY_GROUP,
   },
   {
     id: 'rubicon-catalogo',
     textKey: ProjectTextKeys.RubiconCatalogue,
-    glyph: 'R/C',
+    groupKey: 'rubiconBakery',
     technologies: ['React', 'TypeScript', 'Vite', 'Zustand', 'CSS Modules'],
     links: [],
-    screenshotUrls: [
-      catalogueProductsScreenshotUrl,
-      catalogueCategoriesScreenshotUrl,
-      catalogueNoticeBannerScreenshotUrl,
+    media: [
+      { imageUrl: catalogueProductsUrl },
+      { imageUrl: catalogueCategoriesUrl },
+      { imageUrl: catalogueNoticeBannerUrl },
     ],
     isPrivate: true,
-    group: RUBICON_BAKERY_GROUP,
   },
-  {
-    id: 'requify',
-    textKey: ProjectTextKeys.Requify,
-    glyph: 'RQ',
-    technologies: ['Manifest V3', 'React', 'TypeScript', 'Zustand', 'Vite', 'Vitest', 'Playwright'],
-    links: [{ kind: ProjectLinkKinds.Code, url: 'https://github.com/AnderVarela/RequiFy' }],
-    screenshotUrls: [
-      requifyControlPanelScreenshotUrl,
-      requifyActiveRuleScreenshotUrl,
-      requifyNewRuleScreenshotUrl,
-    ],
-  },
-  {
-    id: 'hackspain-26',
-    textKey: ProjectTextKeys.Hackspain,
-    glyph: 'HS26',
-    technologies: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Supabase',
-      'TanStack Query',
-      'Python',
-      'MuJoCo',
-    ],
-    links: [{ kind: ProjectLinkKinds.Code, url: 'https://github.com/STACKSPECT/Platform' }],
-    screenshotUrls: [
-      hackspainEpisodeDashboardScreenshotUrl,
-      hackspainSimulationCellScreenshotUrl,
-      hackspainControlPanelScreenshotUrl,
-    ],
-  },
-  {
-    id: 'hackudc-25',
-    textKey: ProjectTextKeys.Hackudc,
-    glyph: 'HU25',
-    technologies: ['React', 'Redux Toolkit', 'JavaScript', 'Python', 'Flask', 'Denodo', 'Gemini'],
-    links: [
-      { kind: ProjectLinkKinds.Code, url: 'https://github.com/AnderVarela/HackUDC25-Denodo' },
-    ],
-    screenshotUrls: [hackudcChatAnswerScreenshotUrl, hackudcNewChatScreenshotUrl],
-  },
+];
+
+const PROJECT_GROUPS: readonly { id: string; key: ProjectGroupKey }[] = [
+  { id: 'trabajo-fin-de-master', key: 'thesis' },
+  { id: 'hackatones', key: 'hackathons' },
+  { id: 'panaderia-rubicon', key: 'rubiconBakery' },
 ];
 
 export const PROJECT_COUNT = PROJECT_DEFINITIONS.length;
@@ -211,17 +215,21 @@ export function findProjectIndex(projectId: string): number {
 }
 
 function buildProject(definition: ProjectDefinition, translation: Translation): Project {
-  const { textKey, screenshotUrls, group, ...languageIndependentData } = definition;
-  const { screenshotDescriptions, ...text } = translation.projects.items[textKey];
+  const { textKey, media: mediaSources, ...languageIndependentData } = definition;
+  const { mediaDescriptions, ...text } = translation.projects.items[textKey];
+  const [mainMedia, ...gallery] = mediaSources.map((mediaSource, mediaIndex) => ({
+    ...mediaSource,
+    description: mediaDescriptions[mediaIndex] ?? '',
+  }));
+
+  if (!mainMedia) throw new Error(`El proyecto ${definition.id} no tiene captura principal`);
 
   return {
     ...languageIndependentData,
     ...text,
-    screenshots: screenshotUrls.map((imageUrl, screenshotIndex) => ({
-      imageUrl,
-      description: screenshotDescriptions[screenshotIndex] ?? '',
-    })),
-    group: group && { id: group.id, name: translation.projects.groups[group.textKey] },
+    mainMedia,
+    gallery,
+    coverMedia: gallery.find((media) => media.videoUrl) ?? mainMedia,
   };
 }
 
@@ -238,9 +246,10 @@ export function listProjects(translation: Translation): readonly Project[] {
   return projects;
 }
 
-export function listProjectsInGroup(
-  projects: readonly Project[],
-  groupId: string,
-): readonly Project[] {
-  return projects.filter((project) => project.group?.id === groupId);
+export function listProjectGroups(translation: Translation): readonly ProjectGroup[] {
+  return PROJECT_GROUPS.map(({ id, key }) => ({
+    id,
+    ...translation.projects.groups[key],
+    projects: listProjects(translation).filter((project) => project.groupKey === key),
+  }));
 }

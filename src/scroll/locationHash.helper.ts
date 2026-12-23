@@ -1,4 +1,4 @@
-import { SectionIds, findSectionIndex, type SectionId } from '@/content/sections';
+import { isSectionId, SectionIds, type SectionId } from '@/content/sections';
 
 export interface DeepLink {
   sectionId: SectionId | null;
@@ -8,15 +8,11 @@ export interface DeepLink {
 const HASH_PREFIX = '#';
 const HASH_SEGMENT_SEPARATOR = '/';
 
-/* Secciones que se fundieron en otra: sus enlaces antiguos siguen llevando a algún sitio. */
+/* Secciones que cambiaron de nombre o se fundieron en otra: sus enlaces antiguos siguen llevando a algún sitio. */
 const RENAMED_SECTION_IDS: Readonly<Record<string, SectionId>> = {
-  logros: SectionIds.Background,
-  estudios: SectionIds.Background,
+  formacion: SectionIds.Education,
+  skills: SectionIds.About,
 };
-
-function isSectionId(candidate: string): candidate is SectionId {
-  return findSectionIndex(candidate) !== -1;
-}
 
 function resolveSectionId(candidate: string): SectionId | null {
   if (isSectionId(candidate)) return candidate;
@@ -41,6 +37,15 @@ export function buildSectionHash(sectionId: SectionId): string {
 
 export function buildProjectHash(projectId: string): string {
   return `${buildSectionHash(SectionIds.Projects)}${HASH_SEGMENT_SEPARATOR}${projectId}`;
+}
+
+/* Añade una entrada al historial, para que el botón Atrás deshaga el paso. */
+export function pushLocationHash(hash: string): void {
+  try {
+    window.history.pushState(null, '', hash);
+  } catch {
+    // En contextos sin historial (previsualizaciones) la URL simplemente no se actualiza.
+  }
 }
 
 export function replaceLocationHash(hash: string): void {

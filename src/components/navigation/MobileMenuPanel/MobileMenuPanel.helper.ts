@@ -1,18 +1,23 @@
 import { useEffect } from 'react';
 
 import { useMobileMenuStore } from '@/stores/useMobileMenuStore';
-import { TABLET_MINIMUM_WIDTH } from '@/utils/viewport';
 
-/* A partir de tableta el menú no existe: si la ventana crece, se cierra solo. */
-export function useCloseMenuBeyondMobile(): void {
+/* A partir de este ancho las secciones caben en la cabecera y el menú no existe. */
+const WIDE_HEADER_QUERY = '(width > 1200px)';
+
+/* Si la ventana crece con el menú abierto, se cierra solo. */
+export function useCloseMenuOnWideScreens(): void {
   useEffect(() => {
-    function closeMenuWhenViewportGrows(): void {
-      if (window.innerWidth >= TABLET_MINIMUM_WIDTH) useMobileMenuStore.getState().closeMenu();
+    if (typeof window.matchMedia !== 'function') return undefined;
+
+    const wideHeaderQuery = window.matchMedia(WIDE_HEADER_QUERY);
+    function closeMenuWhenHeaderIsWide(): void {
+      if (wideHeaderQuery.matches) useMobileMenuStore.getState().closeMenu();
     }
 
-    window.addEventListener('resize', closeMenuWhenViewportGrows);
+    wideHeaderQuery.addEventListener('change', closeMenuWhenHeaderIsWide);
     return () => {
-      window.removeEventListener('resize', closeMenuWhenViewportGrows);
+      wideHeaderQuery.removeEventListener('change', closeMenuWhenHeaderIsWide);
     };
   }, []);
 }

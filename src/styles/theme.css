@@ -1,62 +1,99 @@
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('../assets/fonts/mona-sans.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Mona Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-  --color-bg: #121110;
-  --color-surface: #1d1b1a;
-  --color-text: #f1efed;
-  --color-accent: #ff563c;
-  --color-accent-hover: #ff7a63;
-  --color-accent-pressed: #ff9783;
-  --color-accent-ink: #ff6b52;
+  /* Los titulares usan la versión ancha de la familia. */
+  --heading-weight: 760;
+  --heading-stretch: 125%;
+  --heading-tracking: -0.03em;
 
-  /* Acento como fondo de texto: en claro se oscurece para llegar a 4,5:1 con el texto. */
-  --color-accent-fill: var(--color-accent);
-  --color-accent-fill-hover: var(--color-accent-hover);
-  --color-accent-fill-pressed: var(--color-accent-pressed);
+  --color-bg: #0c0e12;
+  --color-surface: #15181e;
+  --color-surface-raised: #1c2028;
+  --color-text: #f3f4f6;
+  --color-muted: #b5bbc7;
+  --color-line: #2b303a;
 
-  --color-accent-soft: color-mix(in oklab, var(--color-accent) 18%, var(--color-bg));
-  --color-accent-soft-text: var(--color-accent-ink);
-  --color-neutral-soft: color-mix(in oklab, var(--color-text) 10%, var(--color-bg));
-  --color-neutral-soft-text: color-mix(in oklab, var(--color-text) 85%, var(--color-bg));
-  --color-divider: color-mix(in srgb, var(--color-text) 26%, transparent);
-  --color-muted: color-mix(in oklab, var(--color-text) 66%, var(--color-bg));
-  --color-grid-line: color-mix(in srgb, var(--color-text) 7%, transparent);
-  --color-grid-line-lit: color-mix(in srgb, var(--color-text) 24%, transparent);
-  --grain-opacity: 0.09;
-  --color-decoration: color-mix(in srgb, var(--color-text) 6%, transparent);
-  --color-backdrop: rgb(0 0 0 / 62%);
-  --shadow-overlay: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
-  --border-rule: 2px solid var(--color-divider);
+  /* Los colores de la página, para recuperarlos dentro de una zona plateada. */
+  --page-color-text: var(--color-text);
+  --page-color-line: var(--color-line);
 
-  /* Movimiento: salida enérgica para la interfaz; el color cambia más despacio que la presión. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --duration-press: 0.16s;
-  --duration-hover: 0.18s;
+  /* El acento es siempre el mismo; como texto o icono se usa `accent-ink`, legible en cada tema. */
+  --color-accent: #c8f135;
+  --color-accent-ink: var(--color-accent);
+  --color-on-accent: #0a0b0d;
+  --color-accent-hover: var(--color-text);
+  --color-on-accent-hover: var(--color-bg);
+
+  /* Foco de luz plateada que acompaña a cada sección, y canto iluminado de las superficies. */
+  --color-light: #93a9cf;
+  --light-strength: 15%;
+  --color-surface-edge: rgb(255 255 255 / 7%);
+  --shadow-surface: 0 28px 56px -34px rgb(0 0 0 / 70%);
+  --grain-opacity: 0.3;
+
+  --radius-large: clamp(20px, 1.7vw, 26px);
+  --radius-medium: 14px;
+  --radius-small: 8px;
+  --radius-pill: 99px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --layer-section-header: 6;
+  --layer-interface: 40;
+  --layer-overlay: 50;
+  --layer-skip-link: 60;
+
+  --header-height: 76px;
+  --page-padding-x: max(clamp(20px, 4vw, 64px), calc((100vw - 1840px) / 2));
+  --section-padding-bottom: clamp(96px, 11vw, 176px);
+  --section-column-gap: clamp(28px, 4vw, 72px);
 
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --color-bg: #f3f2f2;
-  --color-surface: #e7e5e4;
-  --color-text: #201e1d;
-  --color-accent: #ec3013;
-  --color-accent-hover: #dd2b0f;
-  --color-accent-pressed: #ae1800;
-  --color-accent-ink: #ae1800;
-  --color-accent-fill: #cf2409;
-  --color-accent-fill-hover: #b81d05;
-  --color-accent-fill-pressed: #9c1500;
-  --color-accent-soft: color-mix(in oklab, var(--color-accent) 14%, var(--color-bg));
-  --color-accent-soft-text: var(--color-accent-pressed);
-  --color-neutral-soft: color-mix(in oklab, var(--color-text) 8%, var(--color-bg));
-  --color-divider: color-mix(in srgb, var(--color-text) 34%, transparent);
-  --color-muted: color-mix(in oklab, var(--color-text) 70%, var(--color-bg));
-  --color-grid-line: color-mix(in srgb, var(--color-text) 9%, transparent);
-  --color-grid-line-lit: color-mix(in srgb, var(--color-text) 30%, transparent);
-  --grain-opacity: 0.14;
+  --color-bg: #f3f4f7;
+  --color-surface: #fff;
+  --color-surface-raised: #fff;
+  --color-text: #0d0e11;
+  --color-muted: #565b66;
+  --color-line: #d9dde4;
+  --color-accent-ink: oklch(from var(--color-accent) 52% c h);
+  --color-light: #b9c8e4;
+  --light-strength: 46%;
+  --color-surface-edge: #fff;
+  --shadow-surface: 0 28px 56px -38px rgb(28 42 74 / 25%);
+  --grain-opacity: 0.2;
 
   color-scheme: light;
+}
+
+/* Fondo plateado de la portada y del cierre: es igual en los dos temas. */
+[data-tone='silver'] {
+  --color-text: #0d0e11;
+  --color-muted: #3b3f47;
+  --color-line: rgb(13 14 17 / 35%);
+  --color-accent-ink: #0d0e11;
+  --color-accent-hover: #0d0e11;
+  --color-on-accent-hover: #fff;
+  --silver-gradient: #f6f7f8, #d3d7dc 62%, #b4b9c2;
+
+  color: var(--color-text);
 }

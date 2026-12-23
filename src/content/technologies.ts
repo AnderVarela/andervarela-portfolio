@@ -6,7 +6,6 @@ type TranslatedTechnologyKey = keyof Translation['technologies'];
 export const TranslatedTechnologies = {
   RestApis: 'restApis',
   Contracts: 'contracts',
-  AgentsAndSkills: 'agentsAndSkills',
 } as const satisfies Record<string, TranslatedTechnologyKey>;
 
 function isTranslatedTechnology(

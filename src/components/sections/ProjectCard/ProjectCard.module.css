@@ -1,63 +1,112 @@
 .card {
-  --text-title-size: var(--project-card-title-size, 24px);
+  position: relative;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
 
+.cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: #17191e;
+  box-shadow: 0 0 0 1px var(--color-line);
+  aspect-ratio: 16 / 10;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
   display: flex;
-  flex: none;
   flex-direction: column;
   gap: 12px;
-  width: var(--project-card-width);
-  padding: 16px 0 0;
+  align-items: flex-start;
+}
+
+.openButton {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0;
   border: 0;
-  border-top: var(--border-rule);
   background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    border-color var(--duration-hover) ease,
-    transform var(--duration-press) var(--ease-out);
+  font-weight: 550;
 }
 
-.card:active {
-  transform: scale(0.985);
+/* La imagen también abre la ficha con el puntero: el botón se extiende sobre toda la tarjeta. */
+.openButton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-/* --thumbnail-zoom lo recoge la portada para acercarse dentro de su marco. */
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    --thumbnail-zoom: 1.03;
-    --thumbnail-cue-shift: 0%;
+.openButton > svg {
+  color: var(--color-accent-ink);
+  transition: transform 0.25s;
+}
 
-    border-top-color: var(--color-accent);
+@media (hover: hover) {
+  .cover > :is(img, video) {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .card:hover .cover > :is(img, video) {
+    transform: scale(1.025);
+  }
+
+  .card:hover .openButton > svg {
+    transform: translateX(6px);
+  }
+
+  .card:hover .openButton {
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 }
 
-/* Separado de la tarjeta para que no se confunda con su borde superior. */
-.card:focus-visible {
-  --thumbnail-cue-shift: 0%;
-
-  outline-offset: 6px;
-}
-
-/* En la pista horizontal la tarjeta puede perder alto: lo cede su portada, nunca el texto. */
-@media (width >= 768px) {
+@media (width > 700px) {
+  /* Tarjetas en pareja: título, textos, tecnologías y enlace comparten línea. */
   .card {
-    min-height: 0;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    gap: inherit;
+    place-items: start start;
   }
 
-  .card > * {
-    flex: none;
+  .details {
+    display: contents;
   }
 
-  .card > :first-child {
-    flex: 0 1 auto;
-    min-height: 56px;
+  .openButton {
+    align-self: end;
   }
-}
 
-/* En ventanas muy bajas el resumen se queda para el detalle: así la portada conserva tamaño. */
-@media (width >= 768px) and (height < 660px) {
-  .summary {
-    display: none;
+  .featured {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.4vw, 38px);
+    align-items: center;
+  }
+
+  .featured:not(:last-child) {
+    margin-bottom: clamp(20px, 2.4vw, 36px);
+  }
+
+  .featured > .details {
+    display: flex;
+  }
+
+  .featured .openButton {
+    align-self: auto;
   }
 }

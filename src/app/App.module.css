@@ -1,12 +1,10 @@
+/* Contexto propio: los focos de luz y el grano van por detrás del contenido, pero sobre el fondo. */
 .app {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: clip;
-}
-
-.content {
-  position: relative;
-  z-index: var(--layer-content);
+  background: var(--color-bg);
 }
 
 /* El contenido recibe el foco desde «Saltar al contenido», pero no es un control. */

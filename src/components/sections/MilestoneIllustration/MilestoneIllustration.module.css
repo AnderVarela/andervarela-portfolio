@@ -1,0 +1,16 @@
+.canvas {
+  --illustration-dot: color-mix(in oklab, var(--color-text) 15%, transparent);
+  --illustration-bg: color-mix(in oklab, var(--color-bg) 90%, #000);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--color-line);
+  background:
+    radial-gradient(circle, var(--illustration-dot) 1px, transparent 1.4px) 50% 50% / 22px 22px,
+    var(--illustration-bg);
+}
+
+:global([data-theme='light']) .canvas {
+  --illustration-bg: #eceef2;
+}

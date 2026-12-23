@@ -1,0 +1,8 @@
+.texture {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('../../../assets/grain.png') 0 0 / 128px;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+}

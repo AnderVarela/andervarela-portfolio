@@ -1,20 +1,20 @@
 import type { ReactNode } from 'react';
 
-import { Text } from '@/components/ui/Text/Text';
-import { TextTones, TextTypes } from '@/components/ui/Text/Text.types';
+import { Heading } from '@/components/ui/Heading/Heading';
+import { HeadingLevels, HeadingTypes } from '@/components/ui/Heading/Heading.types';
 
 import styles from './ProjectDetailBlock.module.css';
 
 interface ProjectDetailBlockProps {
-  label: string;
+  title: string;
   children: ReactNode;
 }
 
-export function ProjectDetailBlock({ label, children }: ProjectDetailBlockProps) {
+export function ProjectDetailBlock({ title, children }: ProjectDetailBlockProps) {
   return (
-    <section aria-label={label} className={styles.block}>
-      <Text kind={TextTypes.Label} label={label} tone={TextTones.Muted} />
-      {children}
-    </section>
+    <div className={styles.block}>
+      <Heading kind={HeadingTypes.Group} level={HeadingLevels.Subsection} label={title} />
+      <div className={styles.content}>{children}</div>
+    </div>
   );
 }

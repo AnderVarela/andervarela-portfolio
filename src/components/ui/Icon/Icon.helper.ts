@@ -1,21 +1,25 @@
 import { IconNames, type IconName } from './Icon.types';
 
-/* Trazos sobre una rejilla de 24 × 24. */
-const PATH_BY_ICON_NAME: Record<IconName, string> = {
-  [IconNames.ArrowRight]: 'M5 12h14M12 5l7 7-7 7',
-  [IconNames.ArrowUpRight]: 'M7 7h10v10M7 17L17 7',
-  [IconNames.ChevronLeft]: 'M15 18l-6-6 6-6',
-  [IconNames.ChevronRight]: 'M9 18l6-6-6-6',
-  [IconNames.Close]: 'M18 6L6 18M6 6l12 12',
-  [IconNames.Copy]: 'M8 8h13v13H8zM4 16V4h12',
-  [IconNames.Download]: 'M21 15v6H3v-6M7 10l5 5 5-5M12 15V3',
-  [IconNames.Lock]: 'M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4',
-  [IconNames.Menu]: 'M4 7h16M4 12h16M4 17h16',
-  [IconNames.Moon]: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
-  [IconNames.Sun]:
-    'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
+interface IconDrawing {
+  strokePath?: string;
+  fillPath?: string;
+}
+
+/* Dibujos sobre una rejilla de 24 × 24. */
+const DRAWING_BY_ICON_NAME: Record<IconName, IconDrawing> = {
+  [IconNames.ArrowLeft]: { strokePath: 'M20 12H5M11 5.5L4.5 12l6.5 6.5' },
+  [IconNames.ArrowRight]: { strokePath: 'M4 12h16M13.5 5.5L20 12l-6.5 6.5' },
+  [IconNames.ArrowUpRight]: { strokePath: 'M6 18L18 6M8 6h10v10' },
+  [IconNames.Close]: { strokePath: 'M5 5l14 14M19 5L5 19' },
+  [IconNames.Contrast]: {
+    strokePath: 'M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8z',
+    fillPath: 'M12 3.6a8.4 8.4 0 0 1 0 16.8z',
+  },
+  [IconNames.Menu]: { strokePath: 'M3.5 7.6h17M3.5 16.4h17' },
+  [IconNames.Pause]: { fillPath: 'M4.5 3h5.25v18H4.5zM14.25 3h5.25v18h-5.25z' },
+  [IconNames.Play]: { fillPath: 'M6 3l15 9-15 9z' },
 };
 
-export function getIconPath(name: IconName): string {
-  return PATH_BY_ICON_NAME[name];
+export function getIconDrawing(name: IconName): IconDrawing {
+  return DRAWING_BY_ICON_NAME[name];
 }

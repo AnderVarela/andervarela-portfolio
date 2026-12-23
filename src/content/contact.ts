@@ -3,16 +3,10 @@ export const CONTACT_EMAIL = 'ander@andervarela.es';
 export interface ExternalProfile {
   name: string;
   url: string;
-  displayUrl: string;
+  userName: string;
 }
 
 export const EXTERNAL_PROFILES: readonly ExternalProfile[] = [
-  {
-    name: 'LinkedIn',
-    url: 'https://linkedin.com/in/andervarela',
-    displayUrl: 'linkedin.com/in/andervarela',
-  },
-  { name: 'GitHub', url: 'https://github.com/AnderVarela', displayUrl: 'github.com/AnderVarela' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/andervarela', userName: 'andervarela' },
+  { name: 'GitHub', url: 'https://github.com/AnderVarela', userName: 'AnderVarela' },
 ];
-
-export const SITE_SOURCE_CODE_URL = 'https://github.com/AnderVarela';

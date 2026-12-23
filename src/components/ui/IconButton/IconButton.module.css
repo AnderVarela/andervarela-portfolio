@@ -1,0 +1,28 @@
+.iconButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.iconButton:focus-visible {
+  border-radius: 50%;
+}
+
+.iconButton:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .iconButton:hover {
+    background: rgb(128 134 145 / 30%);
+  }
+}

@@ -1,6 +1,6 @@
 import { joinClassNames } from '@/utils/classNames';
 
-import { getIconPath } from './Icon.helper';
+import { getIconDrawing } from './Icon.helper';
 import styles from './Icon.module.css';
 import { IconSizes, type IconName, type IconSize } from './Icon.types';
 
@@ -10,15 +10,17 @@ interface IconProps {
 }
 
 export function Icon({ name, size = IconSizes.Medium }: IconProps) {
+  const { strokePath, fillPath } = getIconDrawing(name);
+
   return (
     <svg
       className={joinClassNames(styles.icon, styles[size])}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
       aria-hidden="true"
     >
-      <path d={getIconPath(name)} />
+      {strokePath && <path d={strokePath} stroke="currentColor" />}
+      {fillPath && <path d={fillPath} fill="currentColor" />}
     </svg>
   );
 }
