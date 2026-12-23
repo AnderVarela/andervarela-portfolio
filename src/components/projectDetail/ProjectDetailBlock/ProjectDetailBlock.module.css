@@ -1,7 +1,16 @@
 .block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: var(--border-rule);
+  display: grid;
+  gap: 14px var(--section-column-gap);
+  padding: clamp(24px, 2.6vw, 40px) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.content {
+  max-width: 900px;
+}
+
+@media (width > 760px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  }
 }

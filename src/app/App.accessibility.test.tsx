@@ -55,18 +55,10 @@ describe('App accessibility', () => {
     expect(screen.getByRole('region', { name: 'Proyectos' })).toBeInTheDocument();
   });
 
-  it('offers a keyboard link at the start of every section to skip it', () => {
+  it('offers a keyboard link to skip the navigation', () => {
     render(<App />);
 
-    expect(screen.getByRole('link', { name: 'Saltar a Sobre mí' })).toHaveAttribute(
-      'href',
-      '#sobre-mi',
-    );
-    expect(screen.getByRole('link', { name: 'Saltar a Contacto' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute(
-      'href',
-      '#inicio',
-    );
+    expect(screen.getByRole('link', { name: 'Saltar al contenido' })).toBeInTheDocument();
   });
 
   it('takes the rest of the page out of reach while a dialog is open', () => {
@@ -94,7 +86,7 @@ describe('App accessibility', () => {
 
     fireEvent.keyDown(window, { key: 'ArrowRight' });
 
-    expect(screen.getByRole('heading', { name: "STACKSPECT · HackSpain '26" })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'STACKSPECT' })).toBeInTheDocument();
   });
 
   it('moves focus into the mobile menu and closes it with Escape', () => {

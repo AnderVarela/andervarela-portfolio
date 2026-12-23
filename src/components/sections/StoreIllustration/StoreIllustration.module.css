@@ -1,0 +1,46 @@
+.storeLabel {
+  fill: var(--color-on-accent);
+  font: 600 15px var(--font-mono);
+  text-anchor: middle;
+}
+
+.pulse {
+  animation: pulse-travel 6s linear var(--view-delay) infinite;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-dasharray: 16 200;
+  stroke-dashoffset: 17;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+@keyframes pulse-travel {
+  0% {
+    stroke-dashoffset: 17;
+  }
+
+  12%,
+  100% {
+    stroke-dashoffset: -101;
+  }
+}
+
+.view > rect {
+  animation: view-notify 6s linear var(--view-delay) infinite;
+}
+
+@keyframes view-notify {
+  0%,
+  9%,
+  26%,
+  100% {
+    stroke: var(--color-muted);
+    stroke-width: 1.3;
+  }
+
+  12%,
+  20% {
+    stroke: var(--color-accent);
+    stroke-width: 3;
+  }
+}

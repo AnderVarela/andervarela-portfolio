@@ -2,12 +2,12 @@ import { useMobileMenuStore } from '@/stores/useMobileMenuStore';
 import { useProjectDetailStore } from '@/stores/useProjectDetailStore';
 import { useDocumentPreferences } from '@/preferences/useDocumentPreferences';
 import { useDeepLinking } from '@/scroll/useDeepLinking';
-import { useScrollChoreography } from '@/scroll/useScrollChoreography';
+import { usePageScroll } from '@/scroll/usePageScroll';
 
 /* Comportamientos que afectan a toda la página y no pertenecen a ningún componente. */
 export function usePageBehaviours(): void {
   useDocumentPreferences();
-  useScrollChoreography();
+  usePageScroll();
   useDeepLinking();
 }
 

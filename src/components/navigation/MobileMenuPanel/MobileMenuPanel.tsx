@@ -5,38 +5,34 @@ import {
   useDialogKeyboard,
   usePageScrollLock,
 } from '@/accessibility/dialogBehaviours';
-import { BrandMark } from '@/components/navigation/BrandMark/BrandMark';
-import { DownloadCurriculumButton } from '@/components/navigation/DownloadCurriculumButton/DownloadCurriculumButton';
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher';
-import { MobileMenuLink } from '@/components/navigation/MobileMenuLink/MobileMenuLink';
-import { ThemeToggle } from '@/components/navigation/ThemeToggle/ThemeToggle';
+import { SectionLink } from '@/components/navigation/SectionLink/SectionLink';
 import { Button } from '@/components/ui/Button/Button';
-import {
-  ButtonLabelVisibilities,
-  ButtonSizes,
-  ButtonVariants,
-} from '@/components/ui/Button/Button.types';
+import { ButtonVariants } from '@/components/ui/Button/Button.types';
+import { IconButton } from '@/components/ui/IconButton/IconButton';
 import { IconNames } from '@/components/ui/Icon/Icon.types';
-import { SECTIONS } from '@/content/sections';
+import { NAVIGATION_SECTIONS } from '@/content/sections';
 import { useTranslation } from '@/i18n/useTranslation';
+import { getThemeToggleLabel } from '@/stores/preferences.helper';
 import { useMobileMenuStore } from '@/stores/useMobileMenuStore';
-import { useScrollStore } from '@/stores/useScrollStore';
+import { usePreferencesStore } from '@/stores/usePreferencesStore';
 
-import { useCloseMenuBeyondMobile } from './MobileMenuPanel.helper';
+import { useCloseMenuOnWideScreens } from './MobileMenuPanel.helper';
 import styles from './MobileMenuPanel.module.css';
 
-/* Mismas opciones que el raíl y la barra de utilidades, con el foco retenido dentro. */
+/* Mismas opciones que la cabecera ancha, con el foco retenido dentro. */
 export function MobileMenuPanel() {
   const translation = useTranslation();
   const panelReference = useRef<HTMLDivElement>(null);
   const closeButtonReference = useRef<HTMLButtonElement>(null);
   const closeMenu = useMobileMenuStore((state) => state.closeMenu);
-  const activeSectionIndex = useScrollStore((state) => state.activeSectionIndex);
+  const theme = usePreferencesStore((state) => state.theme);
+  const toggleTheme = usePreferencesStore((state) => state.toggleTheme);
 
   useDialogKeyboard(panelReference, closeMenu);
   useDialogFocus(closeButtonReference);
   usePageScrollLock();
-  useCloseMenuBeyondMobile();
+  useCloseMenuOnWideScreens();
 
   return (
     <div
@@ -47,35 +43,29 @@ export function MobileMenuPanel() {
       className={styles.menu}
     >
       <div className={styles.topBar}>
-        <BrandMark />
-        <Button
+        <IconButton
           ref={closeButtonReference}
           label={translation.actions.close}
           iconName={IconNames.Close}
-          variant={ButtonVariants.Primary}
-          labelVisibility={ButtonLabelVisibilities.Never}
           onClick={closeMenu}
         />
       </div>
       <nav aria-label={translation.accessibility.sectionsNavigation}>
-        <ol className={styles.links}>
-          {SECTIONS.map((section, index) => (
+        <ul className={styles.links}>
+          {NAVIGATION_SECTIONS.map((section) => (
             <li key={section.id}>
-              <MobileMenuLink
-                sectionId={section.id}
-                label={translation.sections[section.nameKey]}
-                isActive={index === activeSectionIndex}
-              />
+              <SectionLink section={section} className={styles.link} onNavigate={closeMenu} />
             </li>
           ))}
-        </ol>
+        </ul>
       </nav>
       <div className={styles.footer}>
-        <div className={styles.preferences}>
-          <LanguageSwitcher isStretched />
-          <ThemeToggle isLabelVisible />
-        </div>
-        <DownloadCurriculumButton size={ButtonSizes.Medium} isFullWidth />
+        <LanguageSwitcher />
+        <Button
+          label={getThemeToggleLabel(theme, translation)}
+          variant={ButtonVariants.Secondary}
+          onClick={toggleTheme}
+        />
       </div>
     </div>
   );

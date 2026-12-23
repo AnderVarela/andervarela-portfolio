@@ -1,13 +1,12 @@
 import type { Translation } from '@/i18n/translations/es';
-import { formatAsTwoDigits } from '@/utils/formatting';
 
 export const SectionIds = {
   Home: 'inicio',
-  About: 'sobre-mi',
-  Experience: 'experiencia',
+  Awards: 'logros',
   Projects: 'proyectos',
-  Skills: 'skills',
-  Background: 'formacion',
+  Experience: 'experiencia',
+  Education: 'estudios',
+  About: 'sobre-mi',
   Contact: 'contacto',
 } as const;
 
@@ -16,46 +15,23 @@ export type SectionId = (typeof SectionIds)[keyof typeof SectionIds];
 export interface SectionDefinition {
   id: SectionId;
   nameKey: keyof Translation['sections'];
-  /* Cuánto se tiñe el fondo con el color de acento mientras la sección está en pantalla. */
-  backgroundTintPercentage: number;
-  /* El avatar solo acompaña la entrada y la despedida; el resto de secciones es contenido. */
-  hasAvatar: boolean;
 }
 
 export const SECTIONS: readonly SectionDefinition[] = [
-  { id: SectionIds.Home, nameKey: 'home', backgroundTintPercentage: 0, hasAvatar: true },
-  { id: SectionIds.About, nameKey: 'about', backgroundTintPercentage: 3, hasAvatar: false },
-  {
-    id: SectionIds.Experience,
-    nameKey: 'experience',
-    backgroundTintPercentage: 5,
-    hasAvatar: false,
-  },
-  { id: SectionIds.Projects, nameKey: 'projects', backgroundTintPercentage: 2, hasAvatar: false },
-  { id: SectionIds.Skills, nameKey: 'skills', backgroundTintPercentage: 4, hasAvatar: false },
-  {
-    id: SectionIds.Background,
-    nameKey: 'background',
-    backgroundTintPercentage: 3,
-    hasAvatar: false,
-  },
-  { id: SectionIds.Contact, nameKey: 'contact', backgroundTintPercentage: 6, hasAvatar: true },
+  { id: SectionIds.Home, nameKey: 'home' },
+  { id: SectionIds.Awards, nameKey: 'awards' },
+  { id: SectionIds.Projects, nameKey: 'projects' },
+  { id: SectionIds.Experience, nameKey: 'experience' },
+  { id: SectionIds.Education, nameKey: 'education' },
+  { id: SectionIds.About, nameKey: 'about' },
+  { id: SectionIds.Contact, nameKey: 'contact' },
 ];
 
-export const SECTION_COUNT = SECTIONS.length;
+/* Al inicio se vuelve con el nombre de la cabecera, así que no ocupa sitio en el menú. */
+export const NAVIGATION_SECTIONS = SECTIONS.filter((section) => section.id !== SectionIds.Home);
 
-export function findSectionIndex(sectionId: string): number {
-  return SECTIONS.findIndex((section) => section.id === sectionId);
-}
-
-export function formatSectionNumber(sectionId: SectionId): string {
-  return formatAsTwoDigits(findSectionIndex(sectionId) + 1);
-}
-
-export type SectionNameKey = SectionDefinition['nameKey'];
-
-export function getSectionNameKey(sectionId: SectionId): SectionNameKey {
-  return SECTIONS.find((section) => section.id === sectionId)?.nameKey ?? 'home';
+export function isSectionId(candidate: string): candidate is SectionId {
+  return SECTIONS.some((section) => section.id === candidate);
 }
 
 /* Id del titular de una sección: con él la región se anuncia por su nombre. */

@@ -1,40 +1,74 @@
-.layout {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  gap: 48px;
-  justify-content: space-between;
-  padding: var(--section-padding-top) var(--page-padding-x) 40px
-    calc(var(--rail-width) + var(--page-padding-x) + var(--avatar-zone-contact));
-}
-
-/* En escritorio el pie no se pega al borde inferior de la ventana. */
-@media (width >= 1024px) {
-  .layout {
-    padding-bottom: 80px;
-  }
-}
-
-.content {
+/* El mismo fondo plateado de la portada, con el fundido al revés. */
+.contact {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  max-width: 760px;
-  margin-top: auto;
+  justify-content: flex-end;
+  min-height: calc(100svh + 90px);
+  padding: clamp(150px, 24vh, 250px) var(--page-padding-x) clamp(150px, 13vw, 200px);
+  background: radial-gradient(75% 85% at 50% 32%, var(--silver-gradient));
 }
 
-.introduction {
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(130px, 21vh, 220px);
+  background: linear-gradient(var(--color-bg) 6%, transparent);
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  justify-content: space-between;
 }
 
-.subtitle {
-  max-width: 34ch;
+.sectionName {
+  font-size: clamp(27px, 2.45vw, 42px);
+  font-stretch: var(--heading-stretch);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.05;
+}
+
+.title {
+  position: relative;
+  margin: clamp(36px, 6vw, 100px) 0 clamp(36px, 5vw, 84px);
+  font-size: min(calc((100vw - 2 * var(--page-padding-x) - 18px) / var(--title-width)), 300px);
+  font-stretch: var(--heading-stretch);
+  font-weight: var(--heading-weight);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.titleWord {
+  display: inline-block;
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  gap: var(--section-column-gap);
+}
+
+.invitation {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  justify-items: start;
 }
 
 .rows {
-  border-bottom: var(--border-rule);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (width > 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 3.1fr) minmax(0, 9fr);
+  }
 }

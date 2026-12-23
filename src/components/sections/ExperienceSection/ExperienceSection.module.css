@@ -1,32 +1,29 @@
-.layout {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  justify-content: center;
-  padding: 88px var(--page-padding-x) 120px calc(var(--rail-width) + var(--page-padding-x));
+.job {
+  display: grid;
+  gap: 8px 28px;
+  align-items: end;
+  margin-bottom: clamp(24px, 2.4vw, 36px);
 }
 
-.content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  max-width: 1100px;
+.milestones {
+  display: grid;
+  gap: clamp(16px, 1.6vw, 24px);
 }
 
-.introduction {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.milestones > li {
+  display: grid;
 }
 
-@media (width >= 768px) {
-  .layout {
-    padding-block: 84px 36px;
+@media (width > 700px) {
+  .job {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
-  .content {
-    gap: clamp(12px, 2.4vh, 26px);
+  .dates {
+    text-align: right;
+  }
+
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

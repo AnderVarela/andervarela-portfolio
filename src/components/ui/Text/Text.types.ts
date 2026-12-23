@@ -1,16 +1,12 @@
 export const TextTypes = {
   P: 'paragraph',
-  ParagraphLarge: 'paragraphLarge',
   Lead: 'lead',
+  Intro: 'intro',
+  Outcome: 'outcome',
+  Emphasis: 'emphasis',
   Title: 'title',
-  Figure: 'figure',
-  Greeting: 'greeting',
-  Role: 'role',
-  Eyebrow: 'eyebrow',
-  Label: 'label',
+  Code: 'code',
   Caption: 'caption',
-  Note: 'note',
-  Micro: 'micro',
 } as const;
 
 export type TextType = (typeof TextTypes)[keyof typeof TextTypes];

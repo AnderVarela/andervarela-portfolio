@@ -1,5 +1,3 @@
-import { Tag } from '@/components/ui/Tag/Tag';
-
 import styles from './TagList.module.css';
 
 interface TagListProps {
@@ -8,10 +6,12 @@ interface TagListProps {
 
 export function TagList({ labels }: TagListProps) {
   return (
-    <span className={styles.tagList}>
+    <ul className={styles.tagList}>
       {labels.map((label) => (
-        <Tag key={label} label={label} />
+        <li key={label} className={styles.tag}>
+          {label}
+        </li>
       ))}
-    </span>
+    </ul>
   );
 }

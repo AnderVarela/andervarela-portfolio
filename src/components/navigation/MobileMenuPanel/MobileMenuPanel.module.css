@@ -1,115 +1,44 @@
 .menu {
   position: fixed;
   inset: 0;
-  z-index: var(--layer-menu);
+  z-index: var(--layer-overlay);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 0 20px 24px;
+  padding: 16px 20px 28px;
   overflow: auto;
+  overscroll-behavior: contain;
   background: var(--color-bg);
-  transition:
-    opacity 0.22s var(--ease-out),
-    transform 0.22s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 
   @starting-style {
-    transform: translate3d(0, -12px, 0);
     opacity: 0;
   }
 }
 
 .topBar {
   display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--mobile-bar-height);
-  margin: 0 -20px;
-  padding: 0 20px;
-  border-bottom: var(--border-rule);
+  justify-content: flex-end;
 }
 
 .links {
-  display: flex;
-  flex-direction: column;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 8px;
 }
 
-/* Las secciones entran en cascada tras abrirse el panel. */
-.links > li {
-  animation: link-enter 0.5s var(--ease-out) backwards;
-  animation-delay: calc(60ms + var(--link-order, 0) * 35ms);
-}
-
-.links > li:nth-child(2) {
-  --link-order: 1;
-}
-
-.links > li:nth-child(3) {
-  --link-order: 2;
-}
-
-.links > li:nth-child(4) {
-  --link-order: 3;
-}
-
-.links > li:nth-child(5) {
-  --link-order: 4;
-}
-
-.links > li:nth-child(6) {
-  --link-order: 5;
-}
-
-.links > li:nth-child(7) {
-  --link-order: 6;
-}
-
-.links > li:nth-child(n + 8) {
-  --link-order: 7;
-}
-
-@keyframes link-enter {
-  from {
-    transform: translate3d(0, 18px, 0);
-    opacity: 0;
-  }
+.link {
+  display: block;
+  padding: 11px 0;
+  font-size: clamp(34px, 10vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-decoration: none;
 }
 
 /* Pegado al borde inferior: el espacio sobrante queda entre las secciones y los ajustes. */
 .footer {
   display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
   margin-top: auto;
-  padding-top: 12px;
-}
-
-.preferences {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-
-@media (width >= 768px) {
-  .menu {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .links > li {
-    animation: none;
-  }
-
-  .menu {
-    transition: opacity 0.2s ease;
-
-    @starting-style {
-      transform: none;
-    }
-  }
+  padding-top: 24px;
 }

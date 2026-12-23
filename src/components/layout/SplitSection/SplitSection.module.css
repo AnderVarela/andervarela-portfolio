@@ -1,0 +1,96 @@
+.section {
+  position: relative;
+  padding: 0 var(--page-padding-x) var(--section-padding-bottom);
+}
+
+/* En pantallas estrechas el título es una franja que se queda bajo la cabecera. */
+.header {
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--layer-section-header);
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 calc(var(--page-padding-x) * -1);
+  padding: 14px var(--page-padding-x);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+/* Marca de color con la que se abre cada sección. */
+.header::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: var(--page-padding-x);
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+.note {
+  text-align: right;
+}
+
+.index {
+  display: none;
+}
+
+.content {
+  padding-top: 28px;
+}
+
+@media (width > 1000px) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 3.1fr) minmax(0, 9fr);
+    gap: 0 var(--section-column-gap);
+    margin: 0 var(--page-padding-x);
+    padding-inline: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .section::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 64px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--color-accent);
+  }
+
+  .header {
+    display: grid;
+    gap: 8px;
+    align-self: start;
+    justify-content: stretch;
+    margin: 0;
+    padding: 32px 0 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .header::before {
+    display: none;
+  }
+
+  .note {
+    text-align: left;
+  }
+
+  .index {
+    display: block;
+    margin-top: 18px;
+  }
+
+  .content {
+    padding-top: 32px;
+  }
+}

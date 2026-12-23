@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 
 import { findProjectIndex } from '@/content/projects';
-import { SECTIONS } from '@/content/sections';
 import { useProjectDetailStore } from '@/stores/useProjectDetailStore';
 import { useScrollStore } from '@/stores/useScrollStore';
 
@@ -30,14 +29,30 @@ function restoreDeepLink(deepLink: DeepLink): void {
 
 function syncHashWithActiveSection(): () => void {
   return useScrollStore.subscribe((state, previousState) => {
-    const hasSectionChanged = state.activeSectionIndex !== previousState.activeSectionIndex;
+    const hasSectionChanged = state.activeSectionId !== previousState.activeSectionId;
     const isProjectOpen = useProjectDetailStore.getState().openProjectIndex !== null;
-    const activeSection = SECTIONS[state.activeSectionIndex];
 
-    if (hasSectionChanged && !isProjectOpen && activeSection) {
-      replaceLocationHash(buildSectionHash(activeSection.id));
+    if (hasSectionChanged && !isProjectOpen) {
+      replaceLocationHash(buildSectionHash(state.activeSectionId));
     }
   });
+}
+
+/* Atrás y Adelante abren y cierran la ficha de proyecto que corresponda a la URL. */
+function syncProjectWithHistory(): () => void {
+  function showProjectInLocation(): void {
+    const { projectId } = parseDeepLink(window.location.hash);
+    const projectIndex = projectId ? findProjectIndex(projectId) : -1;
+    const { openProject, closeProject } = useProjectDetailStore.getState();
+
+    if (projectIndex === -1) closeProject();
+    else openProject(projectIndex);
+  }
+
+  window.addEventListener('popstate', showProjectInLocation);
+  return () => {
+    window.removeEventListener('popstate', showProjectInLocation);
+  };
 }
 
 /* Abre la página en la sección o proyecto de la URL y mantiene la URL al día al hacer scroll. */
@@ -62,4 +77,5 @@ export function useDeepLinking(): void {
   }, [initialDeepLink]);
 
   useEffect(syncHashWithActiveSection, []);
+  useEffect(syncProjectWithHistory, []);
 }

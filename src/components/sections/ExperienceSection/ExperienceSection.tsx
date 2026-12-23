@@ -1,46 +1,54 @@
-import { Section } from '@/components/layout/Section/Section';
-import { SectionDecoration } from '@/components/layout/SectionDecoration/SectionDecoration';
-import { SectionHeader } from '@/components/layout/SectionHeader/SectionHeader';
-import { ExperiencePositionSummary } from '@/components/sections/ExperiencePositionSummary/ExperiencePositionSummary';
-import { ExperienceTimeline } from '@/components/sections/ExperienceTimeline/ExperienceTimeline';
-import { Reveal } from '@/components/ui/Reveal/Reveal';
-import { RevealDirections, RevealOrders } from '@/components/ui/Reveal/Reveal.types';
-import { describeCurrentPosition } from '@/content/experience';
-import { formatSectionNumber, SectionIds } from '@/content/sections';
+import { SplitSection } from '@/components/layout/SplitSection/SplitSection';
+import { MilestoneCard } from '@/components/sections/MilestoneCard/MilestoneCard';
+import { Heading } from '@/components/ui/Heading/Heading';
+import { HeadingLevels, HeadingTypes } from '@/components/ui/Heading/Heading.types';
+import { Text } from '@/components/ui/Text/Text';
+import { TextTones, TextTypes } from '@/components/ui/Text/Text.types';
+import { CURRENT_COMPANY, describeTenure, listExperienceMilestones } from '@/content/experience';
+import { PROFILE_CITY } from '@/content/profile';
+import { SectionIds } from '@/content/sections';
 import { useTranslation } from '@/i18n/useTranslation';
 
 import styles from './ExperienceSection.module.css';
 
-/* Scroll que se recorre con la sección fijada mientras avanzan los hitos. */
-const PINNED_HEIGHT = '300vh';
-
 export function ExperienceSection() {
   const translation = useTranslation();
-  const currentPosition = describeCurrentPosition(translation);
+  const { period, position, detailedPeriod } = translation.experience;
 
   return (
-    <Section id={SectionIds.Experience} pinnedHeight={PINNED_HEIGHT}>
-      <SectionDecoration
-        sectionId={SectionIds.Experience}
-        label={formatSectionNumber(SectionIds.Experience)}
-      />
-      <div className={styles.layout}>
-        <div className={styles.content}>
-          <Reveal direction={RevealDirections.None} fadesOnExit={false}>
-            <div className={styles.introduction}>
-              <SectionHeader
-                sectionId={SectionIds.Experience}
-                sectionName={translation.sections.experience}
-                title={translation.sections.experience}
-              />
-              <ExperiencePositionSummary position={currentPosition} />
-            </div>
-          </Reveal>
-          <Reveal order={RevealOrders.Second} direction={RevealDirections.None} fadesOnExit={false}>
-            <ExperienceTimeline milestones={currentPosition.milestones} />
-          </Reveal>
+    <SplitSection
+      id={SectionIds.Experience}
+      title={translation.sections.experience}
+      note={period}
+      light={{ shift: '24vw', height: '1400px' }}
+    >
+      <div className={styles.job}>
+        <Heading
+          kind={HeadingTypes.Company}
+          level={HeadingLevels.Subsection}
+          label={CURRENT_COMPANY}
+          isDecoded
+        />
+        <div>
+          <Text kind={TextTypes.P} label={position} />
+          <Text kind={TextTypes.P} label={PROFILE_CITY} tone={TextTones.Muted} />
+        </div>
+        <div className={styles.dates}>
+          <Text kind={TextTypes.Code} label={detailedPeriod} tone={TextTones.Muted} />
+          <Text
+            kind={TextTypes.Code}
+            label={describeTenure(new Date(), translation)}
+            tone={TextTones.Muted}
+          />
         </div>
       </div>
-    </Section>
+      <ul className={styles.milestones}>
+        {listExperienceMilestones(translation).map((milestone) => (
+          <li key={milestone.id}>
+            <MilestoneCard milestone={milestone} />
+          </li>
+        ))}
+      </ul>
+    </SplitSection>
   );
 }
