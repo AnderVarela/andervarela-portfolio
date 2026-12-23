@@ -21,28 +21,32 @@ function readPortraitLuminance(horizontal: number, vertical: number): number {
 }
 
 interface CodePortraitOptions {
-  imageUrl: string;
+  /* La misma imagen de la página, para no descargarla dos veces. */
+  image: HTMLImageElement;
   isHeroPortrait: boolean;
   isStill: boolean;
 }
 
 /* La foto dibujada con caracteres de código; la lente deja ver la foto que hay debajo. */
 export class CodePortraitEffect extends CodeSilhouetteEffect {
-  private readonly image = new Image();
+  private readonly image: HTMLImageElement;
 
-  constructor(host: HTMLElement, { imageUrl, isHeroPortrait, isStill }: CodePortraitOptions) {
+  constructor(host: HTMLElement, { image, isHeroPortrait, isStill }: CodePortraitOptions) {
     super(host, { isPortrait: true, isHeroPortrait, isStill, startsWhenVisible: true });
 
-    this.image.onload = () => {
-      this.markAsReady();
-    };
-    this.image.src = imageUrl;
+    this.image = image;
+    this.image.addEventListener('load', this.handleImageLoad);
+    if (image.complete && image.naturalWidth > 0) this.markAsReady();
   }
 
   override destroy(): void {
-    this.image.onload = null;
+    this.image.removeEventListener('load', this.handleImageLoad);
     super.destroy();
   }
+
+  private readonly handleImageLoad = (): void => {
+    this.markAsReady();
+  };
 
   protected override countColumns(width: number): number {
     const cellWidth = this.options.isHeroPortrait ? HERO_CELL_WIDTH : CELL_WIDTH;
