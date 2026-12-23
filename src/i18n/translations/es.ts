@@ -255,6 +255,7 @@ export const spanishTranslation = {
     email: 'Email',
     copyEmail: 'Copiar email',
     emailCopied: 'Email copiado',
+    downloadCurriculum: 'Descargar CV',
   },
   theme: {
     switchToLight: 'Tema claro',

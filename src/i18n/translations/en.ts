@@ -257,6 +257,7 @@ export const englishTranslation: Translation = {
     email: 'Email',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
+    downloadCurriculum: 'Download CV',
   },
   theme: {
     switchToLight: 'Light theme',

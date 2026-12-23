@@ -3,9 +3,12 @@ import { CodeWord } from '@/components/effects/CodeWord/CodeWord';
 import { ContactRow } from '@/components/sections/ContactRow/ContactRow';
 import { CopyEmailButton } from '@/components/sections/CopyEmailButton/CopyEmailButton';
 import { LocalTime } from '@/components/sections/LocalTime/LocalTime';
+import { ButtonVariants } from '@/components/ui/Button/Button.types';
+import { ButtonLink } from '@/components/ui/ButtonLink/ButtonLink';
 import { Text } from '@/components/ui/Text/Text';
 import { TextTypes } from '@/components/ui/Text/Text.types';
 import { CONTACT_EMAIL, EXTERNAL_PROFILES } from '@/content/contact';
+import { CURRICULUM_FILE_NAME, CURRICULUM_URL } from '@/content/curriculum';
 import { buildSectionTitleId, SectionIds } from '@/content/sections';
 import { CodeFieldPlacements } from '@/effects/CodeFieldEffect';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -15,7 +18,7 @@ import styles from './ContactSection.module.css';
 
 export function ContactSection() {
   const translation = useTranslation();
-  const { title, subtitle, email } = translation.contact;
+  const { title, subtitle, email, downloadCurriculum } = translation.contact;
   const titleId = buildSectionTitleId(SectionIds.Contact);
 
   return (
@@ -40,7 +43,15 @@ export function ContactSection() {
       <div className={styles.layout}>
         <div data-calm className={styles.invitation}>
           <Text kind={TextTypes.Lead} label={subtitle} />
-          <CopyEmailButton />
+          <div className={styles.actions}>
+            <CopyEmailButton />
+            <ButtonLink
+              label={downloadCurriculum}
+              href={CURRICULUM_URL}
+              variant={ButtonVariants.Secondary}
+              downloadFileName={CURRICULUM_FILE_NAME}
+            />
+          </div>
         </div>
         <ul className={styles.rows}>
           <li>

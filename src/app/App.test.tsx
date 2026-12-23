@@ -67,4 +67,13 @@ describe('App', () => {
     expect(within(dialog).getByText(/proyecto privado/)).toBeInTheDocument();
     expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
   });
+
+  it('offers the curriculum as a download', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: 'Descargar CV' })).toHaveAttribute(
+      'download',
+      'CV_AnderVarela_ES.pdf',
+    );
+  });
 });

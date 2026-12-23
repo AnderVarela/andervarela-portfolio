@@ -11,6 +11,8 @@ interface ButtonLinkProps {
   href: string;
   variant?: ButtonVariant;
   opensInNewTab?: boolean;
+  /* Con nombre de fichero, el enlace descarga en lugar de navegar. */
+  downloadFileName?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
@@ -20,6 +22,7 @@ export function ButtonLink({
   href,
   variant = ButtonVariants.Primary,
   opensInNewTab = false,
+  downloadFileName,
   onClick,
 }: ButtonLinkProps) {
   const translation = useTranslation();
@@ -27,6 +30,7 @@ export function ButtonLink({
   return (
     <a
       href={href}
+      download={downloadFileName}
       onClick={onClick}
       target={opensInNewTab ? '_blank' : undefined}
       rel={opensInNewTab ? 'noopener noreferrer' : undefined}
