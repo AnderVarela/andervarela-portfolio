@@ -58,14 +58,14 @@
   aspect-ratio: 1400 / 1766;
 }
 
-.portrait > img {
+/* Entra moviéndose pero ya opaco: un fundido retrasaría lo primero que se ve. */
+.portrait > :first-child {
   animation: portrait-enter 1s var(--ease-out-strong) both;
 }
 
 @keyframes portrait-enter {
   from {
     transform: translateY(5%);
-    opacity: 0;
   }
 }
 

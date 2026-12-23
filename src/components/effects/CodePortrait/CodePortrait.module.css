@@ -1,6 +1,25 @@
 .photo {
+  position: relative;
   width: 100%;
   height: 100%;
+}
+
+.image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: url('../../../assets/portrait/ander-placeholder.webp') center / 100% 100% no-repeat;
+  filter: blur(6px);
+}
+
+/* Sin fundido: si se solapan, el borrón asoma como un halo alrededor de la foto. */
+.placeholderHidden {
+  opacity: 0;
 }
 
 .code {
