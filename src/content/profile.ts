@@ -1,23 +1,18 @@
 import type { Translation } from '@/i18n/translations/es';
 
-export const PROFILE_NAME = 'Ander Varela';
 export const PROFILE_FIRST_NAME = 'Ander';
-export const PROFILE_NAME_IN_TWO_LINES = PROFILE_NAME.replace(' ', '\n');
-export const PROFILE_INITIALS = 'AV';
-export const PROFILE_DOMAIN = 'andervarela.es';
+export const PROFILE_LAST_NAME = 'Varela';
+export const PROFILE_NAME = `${PROFILE_FIRST_NAME} ${PROFILE_LAST_NAME}`;
+export const PROFILE_CITY = 'A Coruña';
+export const PROFILE_TIME_ZONE = 'Europe/Madrid';
 
-export interface ProfileHighlight {
-  figure: string;
+export interface WorkingPrinciple {
+  title: string;
   description: string;
 }
 
-export function listProfileHighlights(translation: Translation): readonly ProfileHighlight[] {
-  const { highlights } = translation.about;
-  const { firstPlaceFigure } = translation.achievements;
+export function listWorkingPrinciples(translation: Translation): readonly WorkingPrinciple[] {
+  const { strictTyping, accessibility, performance, testing } = translation.about.principles;
 
-  return [
-    { figure: 'Kelea', description: highlights.currentRole },
-    { figure: '3', description: highlights.clientProducts },
-    { figure: firstPlaceFigure, description: highlights.hackathonWins },
-  ];
+  return [strictTyping, accessibility, performance, testing];
 }

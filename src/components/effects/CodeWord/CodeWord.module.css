@@ -1,0 +1,11 @@
+.word {
+  position: relative;
+}
+
+/* Sobresale del texto para no cortar los trazos que se salen de su caja. */
+.code {
+  position: absolute;
+  inset: -0.12em -0.1em;
+  color: var(--color-accent);
+  pointer-events: none;
+}

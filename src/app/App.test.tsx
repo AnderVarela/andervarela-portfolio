@@ -15,7 +15,7 @@ describe('App', () => {
     useProjectDetailStore.getState().closeProject();
   });
 
-  it('renders the eight sections with their anchors', () => {
+  it('renders every section with their anchors', () => {
     const { container } = render(<App />);
 
     SECTIONS.forEach((section) => {
@@ -34,7 +34,7 @@ describe('App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /English/ }));
 
-    expect(screen.getByText("Hi, I'm")).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See projects' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
   });
 
@@ -43,9 +43,8 @@ describe('App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /English/ }));
 
-    expect(screen.getByText(/I'm a frontend developer/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Corporate website/ })).toBeInTheDocument();
-    expect(screen.getByText('Applied AI', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText(/I am a frontend developer/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /website/ })).toBeInTheDocument();
     expect(screen.queryByText(/Soy desarrollador/)).not.toBeInTheDocument();
   });
 
@@ -59,13 +58,13 @@ describe('App', () => {
     expect(window.location.hash).toBe('#proyectos/requify');
   });
 
-  it('shows private projects as a case study without external links', () => {
+  it('says that a project is private instead of linking to it', () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: /Gestión de facturas/ }));
 
     const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText(/caso de estudio/)).toBeInTheDocument();
-    expect(within(dialog).queryByRole('button', { name: /Ver/ })).not.toBeInTheDocument();
+    expect(within(dialog).getByText(/proyecto privado/)).toBeInTheDocument();
+    expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
   });
 });

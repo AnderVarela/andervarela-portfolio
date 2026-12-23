@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type Language } from '@/i18n/languages';
+import type { Translation } from '@/i18n/translations/es';
 import { readStoredValue } from '@/utils/browserStorage';
 import { prefersLightColorScheme } from '@/utils/mediaPreferences';
 
@@ -35,4 +36,9 @@ export function resolveInitialTheme(): Theme {
 
 export function getOppositeTheme(theme: Theme): Theme {
   return theme === Themes.Dark ? Themes.Light : Themes.Dark;
+}
+
+/* El botón de tema dice a cuál se va a cambiar. */
+export function getThemeToggleLabel(theme: Theme, translation: Translation): string {
+  return theme === Themes.Dark ? translation.theme.switchToLight : translation.theme.switchToDark;
 }

@@ -5,16 +5,22 @@ import {
   useDialogKeyboard,
   usePageScrollLock,
 } from '@/accessibility/dialogBehaviours';
-import { ProjectDetailSummary } from '@/components/projectDetail/ProjectDetailSummary/ProjectDetailSummary';
-import { ProjectDetailToolbar } from '@/components/projectDetail/ProjectDetailToolbar/ProjectDetailToolbar';
-import { ProjectGallery } from '@/components/projectDetail/ProjectGallery/ProjectGallery';
-import type { Project } from '@/content/projects';
-import { joinClassNames } from '@/utils/classNames';
+import { NextProjectButton } from '@/components/projectDetail/NextProjectButton/NextProjectButton';
+import { ProjectDetailBlock } from '@/components/projectDetail/ProjectDetailBlock/ProjectDetailBlock';
+import { ProjectDetailHeader } from '@/components/projectDetail/ProjectDetailHeader/ProjectDetailHeader';
+import { ProjectFigure } from '@/components/projectDetail/ProjectFigure/ProjectFigure';
+import { Icon } from '@/components/ui/Icon/Icon';
+import { IconNames } from '@/components/ui/Icon/Icon.types';
+import { TagList } from '@/components/ui/TagList/TagList';
+import { Text } from '@/components/ui/Text/Text';
+import { TextTones, TextTypes } from '@/components/ui/Text/Text.types';
+import { PROJECT_COUNT, type Project } from '@/content/projects';
+import { useTranslation } from '@/i18n/useTranslation';
 
 import {
-  DetailPhases,
   OPENING_ANIMATION_MILLISECONDS,
   useAdjacentProjectKeys,
+  useProjectChange,
   useProjectDetailTransition,
   useProjectLocationHash,
 } from './ProjectDetailDialog.helper';
@@ -25,14 +31,24 @@ const DETAIL_TITLE_ID = 'project-detail-title';
 interface ProjectDetailDialogProps {
   project: Project;
   projectIndex: number;
+  nextProjectName: string;
 }
 
-export function ProjectDetailDialog({ project, projectIndex }: ProjectDetailDialogProps) {
+/* Ficha a pantalla completa: problema, qué se hizo, resultado y capturas de un proyecto. */
+export function ProjectDetailDialog({
+  project,
+  projectIndex,
+  nextProjectName,
+}: ProjectDetailDialogProps) {
+  const translation = useTranslation();
+  const { projectDetail } = translation;
   const panelReference = useRef<HTMLDivElement>(null);
+  const contentReference = useRef<HTMLElement>(null);
+  const titleReference = useRef<HTMLHeadingElement>(null);
   const closeButtonReference = useRef<HTMLButtonElement>(null);
-  const { phase, collapsedStyle, requestClose } = useProjectDetailTransition(project.id);
-  const isExpanded = phase === DetailPhases.Expanded;
+  const requestClose = useProjectDetailTransition(panelReference, project.id);
 
+  useProjectChange(panelReference, contentReference, titleReference, project.id);
   useDialogKeyboard(panelReference, requestClose);
   useDialogFocus(closeButtonReference, OPENING_ANIMATION_MILLISECONDS);
   useAdjacentProjectKeys();
@@ -40,33 +56,59 @@ export function ProjectDetailDialog({ project, projectIndex }: ProjectDetailDial
   useProjectLocationHash(project.id);
 
   return (
-    <>
-      {/* Atajo de puntero: el teclado cierra con Escape y con el botón de cerrar. */}
-      <div
-        aria-hidden="true"
-        className={joinClassNames(styles.backdrop, isExpanded && styles.backdropVisible)}
-        onClick={requestClose}
-      />
-      <div
-        ref={panelReference}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={DETAIL_TITLE_ID}
-        className={joinClassNames(styles.panel, styles[phase])}
-        style={isExpanded ? undefined : collapsedStyle}
-      >
-        <div className={styles.content}>
-          <ProjectDetailToolbar
-            projectIndex={projectIndex}
-            closeButtonReference={closeButtonReference}
-            onClose={requestClose}
-          />
-          <div className={styles.body}>
-            <ProjectDetailSummary project={project} titleId={DETAIL_TITLE_ID} />
-            <ProjectGallery project={project} />
-          </div>
-        </div>
+    <div
+      ref={panelReference}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={DETAIL_TITLE_ID}
+      className={styles.panel}
+    >
+      <div className={styles.toolbar}>
+        <button
+          ref={closeButtonReference}
+          type="button"
+          className={styles.closeButton}
+          onClick={requestClose}
+        >
+          <Icon name={IconNames.ArrowLeft} />
+          {projectDetail.backToProjects}
+        </button>
+        <Text
+          kind={TextTypes.Code}
+          label={`${projectIndex + 1} / ${PROJECT_COUNT}`}
+          tone={TextTones.Muted}
+        />
       </div>
-    </>
+      <article ref={contentReference} className={styles.content}>
+        <ProjectDetailHeader
+          project={project}
+          titleId={DETAIL_TITLE_ID}
+          titleReference={titleReference}
+        />
+        <div className={styles.mainFigure}>
+          <ProjectFigure media={project.mainMedia} hasNaturalHeight />
+        </div>
+        <ProjectDetailBlock title={projectDetail.problem}>
+          <Text kind={TextTypes.Lead} label={project.problem} />
+        </ProjectDetailBlock>
+        <ProjectDetailBlock
+          title={project.isTeamwork ? projectDetail.teamContribution : projectDetail.contribution}
+        >
+          <Text kind={TextTypes.Lead} label={project.contribution} />
+        </ProjectDetailBlock>
+        <ProjectDetailBlock title={projectDetail.outcome}>
+          <Text kind={TextTypes.Outcome} label={project.outcome} />
+        </ProjectDetailBlock>
+        <ProjectDetailBlock title={projectDetail.technologies}>
+          <TagList labels={project.technologies} />
+        </ProjectDetailBlock>
+        <div className={styles.gallery}>
+          {project.gallery.map((media) => (
+            <ProjectFigure key={media.imageUrl} media={media} />
+          ))}
+        </div>
+        <NextProjectButton projectName={nextProjectName} />
+      </article>
+    </div>
   );
 }

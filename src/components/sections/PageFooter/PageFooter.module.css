@@ -1,28 +1,29 @@
+/* Se apoya sobre el final del fondo plateado del cierre. */
 .footer {
   position: relative;
-  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 4px 14px;
+  align-items: center;
   justify-content: space-between;
-  padding-top: 16px;
-  border-top: var(--border-rule);
+  min-height: 88px;
+  margin-top: -88px;
+  padding: 20px var(--page-padding-x);
+  font-size: 16px;
+}
+
+.copyright {
   color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
 }
 
-.sourceLink {
-  color: var(--color-muted);
-  transition: color var(--duration-hover) ease;
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 550;
+  text-decoration: none;
 }
 
-.sourceLink:focus-visible {
-  outline-offset: 4px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .sourceLink:hover {
-    color: var(--color-accent-ink);
-  }
+.backToTop:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }

@@ -4,25 +4,60 @@ const projectTexts: Record<ProjectTextKey, ProjectText> = {
   requify: {
     name: 'RequiFy',
     shortName: 'RequiFy',
-    type: 'Extensión de Chrome + SPA',
+    type: 'Extensión de Chrome y SPA',
     summary: 'Mocking de peticiones HTTP para no depender del backend.',
     problem:
       'El frontend se queda bloqueado cada vez que un endpoint del backend no está listo o falla.',
     contribution:
       'Construí una extensión de Chrome (Manifest V3) que intercepta las peticiones HTTP de cualquier web y devuelve respuestas simuladas, y una SPA de panel de control para gestionar las reglas por colecciones: método y patrón de URL, código de estado, retardo, cabeceras y cuerpo, con importación y exportación. No necesita backend: todo se guarda en el navegador.',
-    outcome:
-      'Lo defendí como TFM con Matrícula de Honor (10). El código es abierto y está en GitHub.',
-    awardBadge: 'TFM · Matrícula de Honor',
-    screenshotDescriptions: [
-      'Panel de control de RequiFy, con las colecciones de reglas y el editor de una respuesta simulada',
-      'Popup de RequiFy con una regla activa que cambia los artículos y precios de una cesta de la compra',
-      'Formulario de RequiFy para crear una regla nueva',
+    outcome: 'Lo defendí como TFM con Matrícula de Honor (10).',
+    awardBadge: 'TFM con Matrícula de Honor (10)',
+    mediaDescriptions: [
+      'Panel de control, con las colecciones de reglas y el editor de una respuesta',
+      'Una regla activa cambia los artículos y precios de una cesta',
+      'Formulario para crear una regla',
+    ],
+  },
+  hackspain: {
+    name: 'STACKSPECT',
+    shortName: 'STACKSPECT',
+    type: 'Hackatón · 36 h',
+    summary: 'Paletizado robótico medido episodio a episodio.',
+    problem:
+      'Que un brazo robótico apile paquetes en un palé sin que se derrumbe, y demostrar con datos cuánto mejora la solución.',
+    contribution:
+      'En equipo construimos una celda simulada en la que un brazo UR10e paletiza cajas vigilando el centro de gravedad, y una plataforma de observabilidad que mide cada episodio: estabilidad, tiempo de ciclo, utilización y eventos, en directo y comparando ejecuciones entre commits. Yo trabajé en la plataforma web.',
+    outcome: "1.er premio del reto de THEKER Robotics en HackSpain '26.",
+    awardBadge: "1.er premio en HackSpain '26, reto de THEKER Robotics",
+    mediaDescriptions: [
+      'Panel de un episodio: vista del palé, indicadores y registro de eventos',
+      'El brazo pasa cajas de un contenedor a un palé',
+      'Panel de ejecución de la simulación',
+      'El equipo, Dream Team V2, con el premio',
+      'El simulador durante el hackatón',
+    ],
+  },
+  hackudc: {
+    name: 'Chatbot para Denodo',
+    shortName: 'Chatbot para Denodo',
+    type: 'Hackatón · 36 h',
+    summary: 'Chat para consultar bases de datos en lenguaje natural.',
+    problem:
+      'Consultar los datos de una organización preguntando en lenguaje natural, sin escribir consultas.',
+    contribution:
+      'En equipo construimos un chat web que envía las preguntas al AI SDK de Denodo y muestra la respuesta con formato y tablas, con historial de conversaciones, y unos scripts que usan Gemini para describir los datos de origen y generar sus vistas en Denodo. Yo me encargué del frontend.',
+    outcome: "1.er premio del reto de Denodo en HackUDC '25.",
+    awardBadge: "1.er premio en HackUDC '25, reto de Denodo",
+    mediaDescriptions: [
+      'El chat responde con la lista de tablas y sus relaciones',
+      'Pantalla de un chat nuevo',
+      'El equipo con el premio de Denodo',
     ],
   },
   rubiconWeb: {
     name: 'Web de Panadería Rubicón',
     shortName: 'Web corporativa',
-    type: 'Web corporativa',
+    type: 'Web pública',
     summary: 'Web de la panadería: catálogo, reseñas y horario.',
     problem:
       'La panadería no tenía un sitio propio donde enseñar sus productos, su horario y cómo llegar.',
@@ -30,77 +65,44 @@ const projectTexts: Record<ProjectTextKey, ProjectText> = {
       'Construí la web de la panadería: catálogo de productos por categorías con ficha de detalle e ingredientes, reseñas de Google, horario que indica si está abierta en ese momento, avisos puntuales y cómo llegar.',
     outcome:
       'Está en producción en panaderiarubicon.es y la panadería mantiene su contenido desde su propio panel.',
-    screenshotDescriptions: [
-      'Portada de la web de Panadería Rubicón, con el logotipo, el horario de hoy y una foto del mostrador',
-      'Ficha de un pan abierta sobre el catálogo, con precio e ingredientes',
-      'Sección de reseñas de Google, con la valoración media y varias opiniones',
+    mediaDescriptions: [
+      'Portada de la web',
+      'Ficha de un pan, con precio e ingredientes',
+      'Sección de reseñas',
     ],
   },
   rubiconInvoices: {
-    name: 'Gestión de facturas · Panadería Rubicón',
+    name: 'Gestión de facturas',
     shortName: 'Gestión de facturas',
-    type: 'Aplicación de escritorio',
+    type: 'Aplicación de escritorio, privada',
     summary: 'Lee, renombra y archiva las facturas recibidas.',
     problem:
       'Clasificar a mano las facturas recibidas: abrir cada una, renombrarla y guardarla en la carpeta de su proveedor y trimestre.',
     contribution:
-      'Construí una aplicación de escritorio para macOS y Windows: se arrastran PDF o fotos y la app lee con OCR el proveedor, el número, el mes y el año, renombra cada factura y la archiva en su carpeta. Si falta un dato, pregunta; lo que no puede procesar va a revisión manual y nunca sobrescribe nada. Todo se ejecuta en local: ninguna factura sale del equipo.',
+      'Construí una aplicación de escritorio para macOS y Windows: se arrastran PDF o fotos y la app lee con OCR el proveedor, el número, el mes y el año, renombra cada factura y la archiva en su carpeta. Si falta un dato, pregunta; lo que no puede procesar va a revisión manual y nunca sobrescribe nada. Todo se ejecuta en local.',
     outcome:
       'Se acaba la clasificación a mano: se arrastran las facturas y quedan renombradas y archivadas, sin que ningún documento salga del equipo.',
-    screenshotDescriptions: [
-      'La aplicación pide completar los datos que no pudo leer de una factura, con el documento al lado',
-      'Zona para arrastrar facturas y lista de las cuatro que se van a procesar',
-      'Resumen de una tanda terminada: tres facturas archivadas y una enviada a revisión manual',
+    mediaDescriptions: [
+      'La aplicación pide los datos que no pudo leer, con el documento al lado',
+      'Zona para arrastrar facturas y lista de las que se van a procesar',
+      'Tanda terminada: tres archivadas y una a revisión manual',
     ],
   },
   rubiconCatalogue: {
-    name: 'Gestión de catálogo · Panadería Rubicón',
+    name: 'Gestión de catálogo',
     shortName: 'Gestión de catálogo',
-    type: 'SPA',
+    type: 'SPA, privada',
     summary: 'Panel para gestionar todo lo que muestra la web.',
     problem:
       'Cambiar un precio, el horario o un aviso de la web no puede depender de pedírselo a un desarrollador.',
     contribution:
       'Construí el panel desde el que la panadería gestiona su web sin tocar código: productos y categorías (alta, edición, orden y visibilidad), portada, franja de aviso con fecha de retirada, horario, equipo, reseñas y contacto.',
     outcome:
-      'La panadería cambia precios, horario y avisos por su cuenta, sin pedírselo a un desarrollador, y los cambios se publican al instante.',
-    screenshotDescriptions: [
-      'Listado de productos del panel, con pestañas por categoría, buscador e interruptor de visibilidad',
-      'Gestión de categorías: orden, visibilidad y alta de una categoría nueva',
-      'Edición de la franja de aviso de la web, con vista previa y fecha de retirada automática',
-    ],
-  },
-  hackspain: {
-    name: "STACKSPECT · HackSpain '26",
-    shortName: 'STACKSPECT',
-    type: 'Hackatón · 36 h',
-    summary: 'Paletizado robótico medido episodio a episodio, para THEKER Robotics.',
-    problem:
-      "Reto de THEKER Robotics en HackSpain '26: que un brazo robótico apile paquetes en un palé sin que se derrumbe y demostrar con datos cuánto mejora la solución.",
-    contribution:
-      'En equipo construimos una celda simulada en la que un brazo UR10e paletiza cajas vigilando el centro de gravedad, y una plataforma de observabilidad que mide cada episodio: estabilidad, tiempo de ciclo, utilización y eventos, en directo y comparando ejecuciones entre commits. Yo trabajé en la plataforma web.',
-    outcome: "1.er premio del reto de THEKER Robotics en HackSpain '26.",
-    awardBadge: '1.er premio',
-    screenshotDescriptions: [
-      'Panel de un episodio de paletizado: vista cenital y alzado del palé, indicadores y registro de eventos',
-      'Celda simulada: un brazo robótico pasa cajas de un contenedor a un palé',
-      'Panel de ejecución de la simulación, con la lista de experimentos y los controles de velocidad',
-    ],
-  },
-  hackudc: {
-    name: "Chatbot para Denodo · HackUDC '25",
-    shortName: 'Chatbot para Denodo',
-    type: 'Hackatón · 36 h',
-    summary: 'Chat para consultar bases de datos en lenguaje natural, reto de Denodo.',
-    problem:
-      "Reto de Denodo en HackUDC '25: consultar los datos de una organización preguntando en lenguaje natural, sin escribir consultas.",
-    contribution:
-      'En equipo construimos un chat web que envía las preguntas al AI SDK de Denodo y muestra la respuesta con formato y tablas, con historial de conversaciones, y unos scripts que usan Gemini para describir los datos de origen y generar sus vistas en Denodo. Yo me encargué del frontend.',
-    outcome: "1.er premio del reto de Denodo en HackUDC '25.",
-    awardBadge: '1.er premio',
-    screenshotDescriptions: [
-      'Conversación del chat: a la pregunta «qué bases de datos tengo» responde con la lista de tablas y sus relaciones',
-      'Pantalla de un chat nuevo, con el cuadro para escribir la pregunta',
+      'La panadería cambia precios, horario y avisos por su cuenta, y los cambios se publican al instante.',
+    mediaDescriptions: [
+      'Listado de productos, con buscador e interruptor de visibilidad',
+      'Orden y visibilidad de las categorías',
+      'Franja de aviso, con vista previa y fecha de retirada',
     ],
   },
 };
@@ -113,71 +115,79 @@ export const spanishTranslation = {
   },
   sections: {
     home: 'Inicio',
-    about: 'Sobre mí',
-    experience: 'Experiencia',
+    awards: 'Logros',
     projects: 'Proyectos',
-    skills: 'Skills',
-    background: 'Formación y logros',
+    experience: 'Experiencia',
+    education: 'Formación',
+    about: 'Sobre mí',
     contact: 'Contacto',
   },
   hero: {
-    greeting: 'Hola, soy',
     role: 'Frontend Developer',
-    tagline: 'Construyo interfaces que no se rompen cuando el proyecto crece.',
-    location: 'A Coruña · híbrido / remoto',
+    lead: 'Trabajo en Kelea con React y TypeScript. En A Coruña, en híbrido o en remoto.',
     seeProjects: 'Ver proyectos',
-    scrollHint: 'Haz scroll',
+    writeToMe: 'Escríbeme',
+    tagline: 'Construyo interfaces que no se rompen cuando el proyecto crece.',
   },
-  rail: {
-    city: 'A Coruña',
-    workMode: 'híbrido / remoto',
-  },
-  about: {
-    summary:
-      'Soy desarrollador frontend con visión full-stack. Trabajo para que el código sea predecible: componentes bien tipados, estado bajo control y un repositorio en el que no entra nada roto. Acuerdo los contratos con backend antes de implementar, entrego a clientes reales y uso la IA a diario para ir más rápido sin bajar el listón.',
-    highlights: {
-      currentRole: 'Frontend Developer desde 2025',
-      clientProducts:
-        'productos entregados a un cliente: web, panel de gestión y app de escritorio',
-      hackathonWins: "en HackSpain '26 y HackUDC '25, en equipo",
-    },
-    spokenLanguagesLabel: 'Idiomas',
-    spokenLanguagesSummary: 'Español y gallego (nativos), inglés técnico.',
+  awards: {
+    summary: 'Premios y certificación',
+    firstPlaceFigure: '1.º',
+    hackspain: "HackSpain '26, reto de THEKER Robotics",
+    hackudc: "HackUDC '25, reto de Denodo",
+    thesis: 'Matrícula de Honor en el TFM',
+    cloudCertification: 'Certified Cloud Practitioner',
   },
   experience: {
-    position: 'Frontend Developer · Kelea',
-    placeAndPeriod: 'A Coruña · may. 2025 – actualidad',
+    period: '2025 – hoy',
+    position: 'Frontend Developer',
+    detailedPeriod: 'Mayo de 2025 – actualidad',
+    tenure: {
+      year: 'año',
+      years: 'años',
+      month: 'mes',
+      months: 'meses',
+      and: 'y',
+    },
     milestones: {
-      uiComponents:
-        'Definí la base de componentes de UI con React y TypeScript estricto, para que cada pantalla nueva parta de piezas ya probadas. Resultado: menos bugs y menos horas de QA.',
-      globalState:
-        'Diseñé el estado global con Zustand: cada vista se suscribe solo a lo que usa, sin re-renderizados innecesarios ni datos desincronizados.',
-      repositoryQuality:
-        'Puse las reglas para que no entre nada roto en el repositorio: commits validados con Husky y Commitlint, y tests end-to-end con Playwright.',
-      apiContracts:
-        'Acuerdo con backend los contratos de las APIs antes de implementar, para que front y back avancen en paralelo sin bloquearse.',
+      uiComponents: {
+        title: 'Componentes estandarizados',
+        description:
+          'Definí la base de componentes de UI con React y TypeScript estricto, para que cada pantalla nueva parta de piezas ya probadas. Resultado: menos bugs y menos horas de QA.',
+      },
+      globalState: {
+        title: 'Estado global sin sobresaltos',
+        description:
+          'Diseñé el estado global con Zustand: cada vista se suscribe solo a lo que usa, sin re-renderizados innecesarios ni datos desincronizados.',
+      },
+      repositoryQuality: {
+        title: 'Un repositorio protegido',
+        description:
+          'Puse las reglas para que no entre nada roto en el repositorio: commits validados con Husky y Commitlint, y tests end-to-end con Playwright.',
+      },
+      apiContracts: {
+        title: 'Puente entre front y back',
+        description:
+          'Acuerdo con backend los contratos de las APIs antes de implementar, para que front y back avancen en paralelo sin bloquearse.',
+      },
     },
   },
-  achievements: {
-    title: 'Premios y certificaciones',
-    seeProject: 'Ver proyecto',
-    firstPlaceFigure: '1.º',
-    hackspainDetail: '1.er premio · THEKER Robotics · 36 h',
-    hackudcDetail: '1.er premio · reto de Denodo · 36 h',
-  },
   education: {
-    title: 'Formación',
+    period: '2020 – 2026',
     mastersTitle: 'Máster Universitario en Ingeniería Informática',
     mastersInstitution: 'Universidade da Coruña',
     mastersDistinction: 'TFM con Matrícula de Honor',
     bachelorsTitle: 'Grado en Ingeniería Informática',
-    bachelorsInstitution: 'Mención en Ingeniería del Software · Universidade da Coruña',
+    bachelorsInstitution: 'Mención en Ingeniería del Software, Universidade da Coruña',
   },
-  skills: {
-    frontend: 'Frontend',
-    testingAndQuality: 'Testing y calidad',
-    appliedArtificialIntelligence: 'IA aplicada',
-    fullStack: 'Full-stack',
+  about: {
+    claim: 'Trabajo para que el código sea predecible.',
+    lead: 'Soy desarrollador frontend con visión full-stack. Para mí, predecible es tener componentes bien tipados, el estado bajo control y un repositorio en el que no entra nada roto.',
+    body: 'Acuerdo los contratos con backend antes de implementar, entrego a clientes reales y uso la IA a diario para ir más rápido sin bajar el listón.',
+    portraitDescription: 'Retrato de Ander Varela con traje negro',
+    shippedProductsLabel: 'Productos entregados',
+    shippedProducts: '3 para un cliente: web, panel de gestión y app de escritorio',
+    spokenLanguagesLabel: 'Idiomas',
+    spokenLanguages: 'Español y gallego nativos, inglés técnico',
     principlesTitle: 'Cómo trabajo',
     principles: {
       strictTyping: {
@@ -202,31 +212,37 @@ export const spanishTranslation = {
   technologies: {
     restApis: 'APIs REST',
     contracts: 'Contratos',
-    agentsAndSkills: 'Agentes y skills',
-  },
-  avatarPoses: {
-    home: 'Saluda con la mano y sonríe',
-    contact: 'Se despide',
   },
   projects: {
     countLabel: 'proyectos',
-    screenshotPending: 'captura pendiente',
-    privateProject: 'Proyecto privado',
+    seeProject: 'Ver el proyecto',
+    playSimulation: 'Reproducir la simulación',
+    pauseSimulation: 'Pausar la simulación',
     groups: {
-      rubiconBakery: 'Panadería Rubicón',
+      thesis: {
+        name: 'Trabajo de fin de máster',
+        context: 'Universidade da Coruña',
+      },
+      hackathons: {
+        name: 'Hackatones',
+        context: 'Dos primeros premios, en equipo',
+      },
+      rubiconBakery: {
+        name: 'Panadería Rubicón',
+        context: 'Tres proyectos para un negocio',
+      },
     },
     items: projectTexts,
   },
   projectDetail: {
+    backToProjects: 'Volver a proyectos',
     problem: 'El problema',
     contribution: 'Qué hice',
+    teamContribution: 'Qué hicimos',
     outcome: 'El resultado',
-    stack: 'Stack',
-    gallery: 'Capturas',
-    mainScreenshot: 'Captura principal',
-    screenshot: 'Captura',
-    privateNote: 'Proyecto privado: se muestra como caso de estudio, sin enlaces externos.',
-    linkPending: 'enlace pendiente',
+    technologies: 'Tecnologías',
+    nextProject: 'Siguiente proyecto',
+    privateNote: 'Es un proyecto privado, por eso no hay enlaces externos.',
     links: {
       web: 'Ver web',
       code: 'Ver código',
@@ -237,11 +253,8 @@ export const spanishTranslation = {
     title: '¿Hablamos?',
     subtitle: 'Si tienes un proyecto o un puesto en el que encaje, escríbeme.',
     email: 'Email',
-    sourceCode: 'Código de esta web',
-  },
-  curriculum: {
-    download: 'Descargar CV',
-    filePending: 'archivo pendiente',
+    copyEmail: 'Copiar email',
+    emailCopied: 'Email copiado',
   },
   theme: {
     switchToLight: 'Tema claro',
@@ -250,22 +263,13 @@ export const spanishTranslation = {
   actions: {
     menu: 'Menú',
     close: 'Cerrar',
-    previous: 'Anterior',
-    next: 'Siguiente',
-    copy: 'Copiar',
-    copied: 'Copiado',
+    backToTop: 'Volver arriba',
   },
   accessibility: {
     skipToContent: 'Saltar al contenido',
-    skipToSection: 'Saltar a',
-    backToTop: 'Volver al inicio',
     sectionsNavigation: 'Secciones',
     languageSelector: 'Idioma',
-    avatarDescription: 'Avatar de Ander, ilustración decorativa',
     opensInNewTab: 'se abre en una pestaña nueva',
-    copyEmail: 'Copiar email',
-    emailCopied: 'Email copiado',
-    projectDetailContent: 'Detalle del proyecto',
   },
 };
 

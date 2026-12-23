@@ -4,15 +4,15 @@ import { buildProjectHash, buildSectionHash, parseDeepLink } from './locationHas
 
 describe('locationHash', () => {
   it('parses a section hash', () => {
-    expect(parseDeepLink('#formacion')).toEqual({
-      sectionId: SectionIds.Background,
+    expect(parseDeepLink('#logros')).toEqual({
+      sectionId: SectionIds.Awards,
       projectId: null,
     });
   });
 
-  it('sends the hashes of merged sections to the section that replaced them', () => {
-    expect(parseDeepLink('#logros').sectionId).toBe(SectionIds.Background);
-    expect(parseDeepLink('#estudios').sectionId).toBe(SectionIds.Background);
+  it('sends the hashes of renamed sections to the section that replaced them', () => {
+    expect(parseDeepLink('#formacion').sectionId).toBe(SectionIds.Education);
+    expect(parseDeepLink('#skills').sectionId).toBe(SectionIds.About);
   });
 
   it('parses a project hash', () => {
@@ -28,7 +28,7 @@ describe('locationHash', () => {
   });
 
   it('builds section and project hashes', () => {
-    expect(buildSectionHash(SectionIds.Skills)).toBe('#skills');
+    expect(buildSectionHash(SectionIds.About)).toBe('#sobre-mi');
     expect(buildProjectHash('requify')).toBe('#proyectos/requify');
   });
 });

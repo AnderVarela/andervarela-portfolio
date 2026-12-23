@@ -1,77 +1,63 @@
-import { AvatarStage } from '@/components/layout/AvatarStage/AvatarStage';
-import { Section } from '@/components/layout/Section/Section';
-import { SectionDecoration } from '@/components/layout/SectionDecoration/SectionDecoration';
-import { SectionHeader } from '@/components/layout/SectionHeader/SectionHeader';
-import { DownloadCurriculumButton } from '@/components/navigation/DownloadCurriculumButton/DownloadCurriculumButton';
+import { CodeField } from '@/components/effects/CodeField/CodeField';
+import { CodeWord } from '@/components/effects/CodeWord/CodeWord';
 import { ContactRow } from '@/components/sections/ContactRow/ContactRow';
 import { CopyEmailButton } from '@/components/sections/CopyEmailButton/CopyEmailButton';
-import { PageFooter } from '@/components/sections/PageFooter/PageFooter';
-import { ButtonSizes } from '@/components/ui/Button/Button.types';
-import { HeadingTypes } from '@/components/ui/Heading/Heading.types';
-import { Reveal } from '@/components/ui/Reveal/Reveal';
-import { RevealDirections, RevealOrders } from '@/components/ui/Reveal/Reveal.types';
+import { LocalTime } from '@/components/sections/LocalTime/LocalTime';
 import { Text } from '@/components/ui/Text/Text';
-import { TextTones, TextTypes } from '@/components/ui/Text/Text.types';
+import { TextTypes } from '@/components/ui/Text/Text.types';
 import { CONTACT_EMAIL, EXTERNAL_PROFILES } from '@/content/contact';
-import { formatSectionNumber, SectionIds } from '@/content/sections';
+import { buildSectionTitleId, SectionIds } from '@/content/sections';
+import { CodeFieldPlacements } from '@/effects/CodeFieldEffect';
 import { useTranslation } from '@/i18n/useTranslation';
 
+import { buildTitleStyle } from './ContactSection.helper';
 import styles from './ContactSection.module.css';
 
 export function ContactSection() {
   const translation = useTranslation();
+  const { title, subtitle, email } = translation.contact;
+  const titleId = buildSectionTitleId(SectionIds.Contact);
 
   return (
-    <Section id={SectionIds.Contact}>
-      <SectionDecoration
-        sectionId={SectionIds.Contact}
-        label={formatSectionNumber(SectionIds.Contact)}
-      />
-      <div className={styles.layout}>
-        <div className={styles.content}>
-          <Reveal fadesOnExit={false}>
-            <div className={styles.introduction}>
-              <SectionHeader
-                sectionId={SectionIds.Contact}
-                sectionName={translation.sections.contact}
-                title={translation.contact.title}
-                headingKind={HeadingTypes.Contact}
-              />
-              <div className={styles.subtitle}>
-                <Text
-                  kind={TextTypes.ParagraphLarge}
-                  label={translation.contact.subtitle}
-                  tone={TextTones.Muted}
-                />
-              </div>
-            </div>
-          </Reveal>
-          <AvatarStage sectionId={SectionIds.Contact} />
-          <Reveal order={RevealOrders.Second} fadesOnExit={false}>
-            <div className={styles.rows}>
-              <ContactRow
-                label={translation.contact.email}
-                href={`mailto:${CONTACT_EMAIL}`}
-                value={CONTACT_EMAIL}
-                action={<CopyEmailButton />}
-              />
-              {EXTERNAL_PROFILES.map((profile) => (
-                <ContactRow
-                  key={profile.name}
-                  label={profile.name}
-                  href={profile.url}
-                  value={profile.displayUrl}
-                  opensInNewTab
-                />
-              ))}
-            </div>
-          </Reveal>
-          <Reveal order={RevealOrders.Third} direction={RevealDirections.None} fadesOnExit={false}>
-            <DownloadCurriculumButton size={ButtonSizes.Large} />
-          </Reveal>
+    <section
+      id={SectionIds.Contact}
+      aria-labelledby={titleId}
+      data-tone="silver"
+      className={styles.contact}
+    >
+      <CodeField placement={CodeFieldPlacements.Closing} />
+      <div data-scroll-anchor className={styles.header}>
+        <p data-calm className={styles.sectionName}>
+          {translation.sections.contact}
+        </p>
+        <div data-calm>
+          <LocalTime />
         </div>
-        <PageFooter />
       </div>
-    </Section>
+      <h2 id={titleId} aria-label={title} className={styles.title} style={buildTitleStyle(title)}>
+        <CodeWord word={title} className={styles.titleWord} />
+      </h2>
+      <div className={styles.layout}>
+        <div data-calm className={styles.invitation}>
+          <Text kind={TextTypes.Lead} label={subtitle} />
+          <CopyEmailButton />
+        </div>
+        <ul className={styles.rows}>
+          <li>
+            <ContactRow label={email} href={`mailto:${CONTACT_EMAIL}`} value={CONTACT_EMAIL} />
+          </li>
+          {EXTERNAL_PROFILES.map((profile) => (
+            <li key={profile.name}>
+              <ContactRow
+                label={profile.name}
+                href={profile.url}
+                value={profile.userName}
+                opensInNewTab
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

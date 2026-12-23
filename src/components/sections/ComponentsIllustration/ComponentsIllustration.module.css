@@ -1,0 +1,18 @@
+.piece {
+  animation: piece-fit 6s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes piece-fit {
+  0%,
+  16%,
+  100% {
+    transform: translate(var(--piece-x), var(--piece-y)) rotate(var(--piece-rotation));
+  }
+
+  30%,
+  88% {
+    transform: none;
+  }
+}

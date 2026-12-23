@@ -1,0 +1,24 @@
+.spot {
+  position: fixed;
+  top: -280px;
+  left: -280px;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  opacity: 0;
+  mask: radial-gradient(closest-side, #000, transparent);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.active {
+  opacity: 0.3;
+}
+
+:global([data-theme='light']) .spot {
+  filter: invert(1);
+}
+
+:global([data-theme='light']) .active {
+  opacity: 0.22;
+}

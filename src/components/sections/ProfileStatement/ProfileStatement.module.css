@@ -1,0 +1,27 @@
+.container {
+  position: relative;
+}
+
+.statement {
+  --statement-progress: 1;
+
+  padding: clamp(88px, 11vw, 168px) var(--page-padding-x);
+  font-size: clamp(33px, 5.7vw, 98px);
+  font-stretch: var(--heading-stretch);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.04;
+  text-wrap: balance;
+  word-spacing: 0.06em;
+}
+
+/* Cada palabra aparece en el color de acento y termina en el del texto. */
+.word {
+  color: color-mix(
+    in oklab,
+    var(--color-accent-ink),
+    var(--color-text)
+      calc(clamp(0, (var(--statement-progress) * 1.25 - var(--word-start)) * 6 - 1.1, 1) * 100%)
+  );
+  opacity: clamp(0.32, calc((var(--statement-progress) - var(--word-start)) * 7 + 0.32), 1);
+}

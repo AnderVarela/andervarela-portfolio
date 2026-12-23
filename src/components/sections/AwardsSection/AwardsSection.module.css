@@ -1,0 +1,33 @@
+.awards {
+  composes: surface from '../../../styles/surface.module.css';
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.award {
+  margin: 0 0 -1px -1px;
+  padding: clamp(20px, 2.4vw, 36px);
+  border: solid var(--color-line);
+  border-width: 0 0 1px 1px;
+}
+
+.figure {
+  display: block;
+  margin-bottom: 12px;
+  font-size: clamp(38px, 4.6vw, 76px);
+  font-stretch: var(--heading-stretch);
+  font-weight: var(--heading-weight);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* Los primeros premios, en el color de acento. */
+.award:nth-child(-n + 2) .figure {
+  color: var(--color-accent-ink);
+}
+
+.description {
+  display: block;
+  color: var(--color-muted);
+  line-height: 1.4;
+}

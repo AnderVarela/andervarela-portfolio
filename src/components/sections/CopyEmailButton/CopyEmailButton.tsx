@@ -1,7 +1,4 @@
 import { Button } from '@/components/ui/Button/Button';
-import { ButtonIconPositions, ButtonLabelVisibilities } from '@/components/ui/Button/Button.types';
-import { IconNames } from '@/components/ui/Icon/Icon.types';
-import { VisuallyHidden } from '@/components/ui/VisuallyHidden/VisuallyHidden';
 import { CONTACT_EMAIL } from '@/content/contact';
 import { useTranslation } from '@/i18n/useTranslation';
 
@@ -11,20 +8,13 @@ export function CopyEmailButton() {
   const translation = useTranslation();
   const { isCopied, copyToClipboard } = useClipboardCopy(CONTACT_EMAIL);
 
+  // El propio botón confirma la copia, y la región viva hace que también se oiga.
   return (
-    <>
+    <div aria-live="polite">
       <Button
-        label={isCopied ? translation.actions.copied : translation.actions.copy}
-        accessibleLabel={translation.accessibility.copyEmail}
-        iconName={IconNames.Copy}
-        iconPosition={ButtonIconPositions.Leading}
-        labelVisibility={ButtonLabelVisibilities.FromTablet}
+        label={isCopied ? translation.contact.emailCopied : translation.contact.copyEmail}
         onClick={copyToClipboard}
       />
-      <VisuallyHidden
-        label={isCopied ? translation.accessibility.emailCopied : ''}
-        announcesChanges
-      />
-    </>
+    </div>
   );
 }

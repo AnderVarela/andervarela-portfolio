@@ -1,0 +1,22 @@
+.title {
+  margin: 14px 0 clamp(28px, 3.4vw, 56px);
+}
+
+.summary {
+  display: grid;
+  gap: 24px clamp(28px, 5vw, 88px);
+  align-items: start;
+}
+
+.facts {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding-top: 0.35em;
+}
+
+@media (width > 760px) {
+  .summary {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}

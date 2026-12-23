@@ -1,0 +1,6 @@
+.field {
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  pointer-events: none;
+}
