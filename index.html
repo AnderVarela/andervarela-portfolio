@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0c0e12" />
+    <!-- El retrato de la portada se pide ya, sin esperar al JavaScript. Mismos tamaños que en src/content/portrait.ts. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      fetchpriority="high"
+      imagesrcset="/src/assets/portrait/ander-560.avif 560w, /src/assets/portrait/ander-840.avif 840w, /src/assets/portrait/ander-1120.avif 1120w, /src/assets/portrait/ander-1400.avif 1400w"
+      imagesizes="(width > 1000px) and (aspect-ratio > 11/10) min(68.2vh, 750px), (width >= 600px) min(74vw, 66vh), min(94vw, 640px)"
+    />
     <link
       rel="icon"
       type="image/svg+xml"
