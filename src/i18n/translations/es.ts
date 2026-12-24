@@ -109,9 +109,9 @@ const projectTexts: Record<ProjectTextKey, ProjectText> = {
 
 export const spanishTranslation = {
   document: {
-    title: 'Ander Varela — Frontend Developer',
+    title: 'Ander Varela — Frontend Developer en A Coruña',
     description:
-      'Ander Varela, Frontend Developer en A Coruña. Construyo interfaces que no se rompen cuando el proyecto crece.',
+      'Interfaces y aplicaciones web con React y TypeScript que no se rompen cuando el proyecto crece. En A Coruña, en híbrido o en remoto.',
   },
   sections: {
     home: 'Inicio',
