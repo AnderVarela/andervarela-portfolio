@@ -110,9 +110,9 @@ const projectTexts: Record<ProjectTextKey, ProjectText> = {
 
 export const englishTranslation: Translation = {
   document: {
-    title: 'Ander Varela — Frontend Developer',
+    title: 'Ander Varela — Frontend Developer in A Coruña',
     description:
-      "Ander Varela, Frontend Developer in A Coruña. I build interfaces that don't break as the project grows.",
+      "Web interfaces and apps in React and TypeScript that don't break as the project grows. Based in A Coruña, hybrid or remote.",
   },
   sections: {
     home: 'Home',
